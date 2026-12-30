@@ -1,6 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SITE_SECTIONS from '../config/sections.json';
+
+const availableTopics = [
+  SITE_SECTIONS.projects && 'projects',
+  'experience',
+  SITE_SECTIONS.research && 'research',
+  SITE_SECTIONS.writing && 'writing',
+  SITE_SECTIONS.media && 'media',
+  'bio',
+  'contact details',
+  'CV'
+].filter(Boolean) as string[];
+const formattedTopics =
+  availableTopics.length > 1
+    ? `${availableTopics.slice(0, -1).join(', ')}, and ${availableTopics[availableTopics.length - 1]}`
+    : availableTopics[0];
 ---
 
 <Layout
@@ -20,9 +35,7 @@ import SITE_SECTIONS from '../config/sections.json';
           SYSTEM INTERRUPT: Requested address does not exist in memory bank.
         </p>
         <p class="font-sans text-base text-ink/85 max-w-lg mx-auto m-0">
-          {SITE_SECTIONS.projects || SITE_SECTIONS.research || SITE_SECTIONS.writing
-            ? 'Check the URL path or return to the main workstation index to explore projects, experience, research, and writing.'
-            : 'Check the URL path or return to the main workstation index to explore experience, bio, contact details, and CV.'}
+          Check the URL path or return to the main workstation index to explore {formattedTopics}.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a href="/" class="memphis-btn memphis-btn-yellow text-sm">

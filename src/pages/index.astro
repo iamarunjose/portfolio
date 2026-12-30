@@ -469,8 +469,13 @@ const colorClasses = {
     </div>
   </section>
 
-  <!-- Paper-Edge Transition: Cream -> Yellow (Animation 7) -->
-  <PaperEdgeDivider topColor="cream" bottomColor="yellow" variant="deckle" direction="left" />
+  <!-- Paper-Edge Transition: Cream -> Next Visible Band (Animation 7) -->
+  <PaperEdgeDivider
+    topColor="cream"
+    bottomColor={SITE_SECTIONS.writing ? 'yellow' : 'cream'}
+    variant="deckle"
+    direction="left"
+  />
     </>
   )}
 

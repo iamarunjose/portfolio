@@ -208,10 +208,11 @@ const visiblePages = [
   'about/index.html',
   'contact/index.html',
   'cv/index.html',
+  'brochure/index.html',
   '404.html'
 ];
 for (const key of hiddenKeys) {
-  const linkRe = new RegExp(`href="/${key}(?:[/"#?]|$)`, 'i');
+  const linkRe = new RegExp(`href=["'](?:/[^"'/]+)?/${key}(?:[/"#?']|$)`, 'i');
   for (const page of visiblePages) {
     const html = fs.readFileSync(path.join(distDir, page), 'utf-8');
     if (!linkRe.test(html)) {

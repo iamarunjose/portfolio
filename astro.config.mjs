@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 const basePath = (process.env.BASE_PATH || '/').replace(/\/+$/, '') || '/';
+const normalizedBase = basePath === '/' ? '/' : (basePath.startsWith('/') ? basePath : `/${basePath}`);
 const sectionsPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src/config/sections.json');
 const siteSections = JSON.parse(fs.readFileSync(sectionsPath, 'utf-8'));
 
@@ -23,9 +24,10 @@ function sitemapFilter(pageUrl) {
   } catch {
     // keep raw string
   }
-  const normalized = basePath !== '/' && pathname.startsWith(basePath)
-    ? pathname.slice(basePath.length)
-    : pathname;
+  const normalized =
+    normalizedBase !== '/' && (pathname === normalizedBase || pathname.startsWith(`${normalizedBase}/`))
+      ? pathname.slice(normalizedBase.length)
+      : pathname;
   return !hiddenSitemapPrefixes.some(
     (prefix) => normalized === prefix || normalized === `${prefix}/` || normalized.startsWith(`${prefix}/`)
   );
@@ -43,7 +45,7 @@ function githubPagesBasePrefixer() {
       'astro:build:done': async ({ dir }) => {
         if (basePath === '/') return;
         const distPath = fileURLToPath(dir);
-        const prefix = basePath.startsWith('/') ? basePath : `/${basePath}`;
+        const prefix = normalizedBase;
 
         /** @param {string} currentDir */
         const walkHtml = (currentDir) => {

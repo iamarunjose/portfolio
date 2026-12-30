@@ -1,6 +1,7 @@
 ---
 import { PROFILE } from '../data/portfolio';
 import AJBot from './mascots/AJBot.astro';
+import SITE_SECTIONS from '../config/sections.json';
 ---
 
 <footer class="bg-ink text-cream border-t-[4px] border-ink no-print">
@@ -45,9 +46,13 @@ import AJBot from './mascots/AJBot.astro';
           </h2>
           <ul class="space-y-2 font-mono text-xs list-none p-0 m-0">
             <li><a href="/" class="text-cream hover:text-yellow no-underline">01 // Home</a></li>
-            <li><a href="/projects" class="text-cream hover:text-yellow no-underline">02 // Projects</a></li>
+            {SITE_SECTIONS.projects && (
+              <li><a href="/projects" class="text-cream hover:text-yellow no-underline">02 // Projects</a></li>
+            )}
             <li><a href="/experience" class="text-cream hover:text-yellow no-underline">03 // Experience</a></li>
-            <li><a href="/research" class="text-cream hover:text-yellow no-underline">04 // Research</a></li>
+            {SITE_SECTIONS.research && (
+              <li><a href="/research" class="text-cream hover:text-yellow no-underline">04 // Research</a></li>
+            )}
           </ul>
         </div>
         <div>
@@ -55,12 +60,18 @@ import AJBot from './mascots/AJBot.astro';
             Index & Feeds
           </h2>
           <ul class="space-y-2 font-mono text-xs list-none p-0 m-0">
-            <li><a href="/writing" class="text-cream hover:text-teal no-underline">05 // Writing</a></li>
-            <li><a href="/media" class="text-cream hover:text-pink no-underline">06 // Podcast, Talks &amp; YT</a></li>
+            {SITE_SECTIONS.writing && (
+              <li><a href="/writing" class="text-cream hover:text-teal no-underline">05 // Writing</a></li>
+            )}
+            {SITE_SECTIONS.media && (
+              <li><a href="/media" class="text-cream hover:text-pink no-underline">06 // Podcast, Talks &amp; YT</a></li>
+            )}
             <li><a href="/about" class="text-cream hover:text-teal no-underline">07 // About &amp; Photo</a></li>
             <li><a href="/contact" class="text-cream hover:text-teal no-underline">08 // Contact</a></li>
             <li><a href="/cv" class="text-cream hover:text-pink no-underline">09 // Printable CV</a></li>
-            <li><a href="/rss.xml" class="text-yellow hover:text-pink no-underline">RSS // XML Feed</a></li>
+            {SITE_SECTIONS.writing && (
+              <li><a href="/rss.xml" class="text-yellow hover:text-pink no-underline">RSS // XML Feed</a></li>
+            )}
           </ul>
         </div>
       </div>
@@ -103,8 +114,12 @@ import AJBot from './mascots/AJBot.astro';
       </p>
       <p class="m-0 flex items-center gap-3">
         <a href="/sitemap-index.xml" class="text-yellow hover:underline">Sitemap</a>
-        <span>•</span>
-        <a href="/rss.xml" class="text-teal hover:underline">RSS Feed</a>
+        {SITE_SECTIONS.writing && (
+          <>
+            <span>•</span>
+            <a href="/rss.xml" class="text-teal hover:underline">RSS Feed</a>
+          </>
+        )}
         <span>•</span>
         <a href="#main-content" class="text-pink hover:underline">Back to Top ↑</a>
       </p>

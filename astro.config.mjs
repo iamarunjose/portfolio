@@ -8,6 +8,28 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 const basePath = (process.env.BASE_PATH || '/').replace(/\/+$/, '') || '/';
+const sectionsPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src/config/sections.json');
+const siteSections = JSON.parse(fs.readFileSync(sectionsPath, 'utf-8'));
+
+const hiddenSitemapPrefixes = Object.entries(siteSections)
+  .filter(([, visible]) => !visible)
+  .map(([key]) => `/${key}`);
+
+/** @param {string} pageUrl */
+function sitemapFilter(pageUrl) {
+  let pathname = pageUrl;
+  try {
+    pathname = new URL(pageUrl).pathname;
+  } catch {
+    // keep raw string
+  }
+  const normalized = basePath !== '/' && pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length)
+    : pathname;
+  return !hiddenSitemapPrefixes.some(
+    (prefix) => normalized === prefix || normalized === `${prefix}/` || normalized.startsWith(`${prefix}/`)
+  );
+}
 
 /**
  * Automatically prefixes root-relative href="/..." and src="/..." attributes
@@ -61,6 +83,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  integrations: [mdx(), sitemap(), githubPagesBasePrefixer()]
+  integrations: [mdx(), sitemap({ filter: sitemapFilter }), githubPagesBasePrefixer()]
 });
 

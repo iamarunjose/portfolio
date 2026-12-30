@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Page 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
   * {
     margin: 0;
@@ -22,7 +23,9 @@
     --font-mono: 'Space Mono', 'Consolas', 'Courier New', monospace;
   }
   html, body {
-    background: var(--ink);
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-print-color-adjust: exact;
@@ -36,7 +39,7 @@
       linear-gradient(to right, rgba(23, 23, 23, 0.08) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(23, 23, 23, 0.08) 1px, transparent 1px);
     background-size: 36px 36px;
-    border: 8px solid var(--ink);
+    border: none;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -44,6 +47,10 @@
     justify-content: space-between;
     page-break-after: always;
     break-after: page;
+  }
+  .brochure-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
   .top-bar {
     background: var(--ink);
@@ -172,7 +179,7 @@
     size: 1080px 1350px;
     margin: 0;
   }
- html, body { width: 1080px; height: 1350px; overflow: hidden; }</style>
+ html, body { width: 1080px; height: 1350px; overflow: hidden; margin: 0; padding: 0; }</style>
 </head>
 <body>
   

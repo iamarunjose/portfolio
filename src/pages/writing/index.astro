@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Pixel from '../../components/mascots/Pixel.astro';
+import SITE_SECTIONS from '../../config/sections.json';
 
 const posts = (await getCollection('writing')).sort(
   (a, b) => a.data.order - b.data.order
@@ -19,6 +20,7 @@ const colorClasses = {
 <Layout
   title="Technical Writing & Engineering Notebook — Arun Jose"
   description="Retro-styled MDX technical blog by Arun Jose covering reliable infrastructure, knowledge graphs for code intelligence, hybrid RAG, and software automation."
+  noindex={!SITE_SECTIONS.writing}
 >
   <!-- Page Header Band -->
   <section class="bg-yellow border-b-[4px] border-ink py-14 sm:py-18 pattern-grid">

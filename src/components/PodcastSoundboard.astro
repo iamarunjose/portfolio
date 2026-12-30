@@ -1,0 +1,346 @@
+---
+import { PODCAST_AUDIO_PACK } from '../data/portfolio';
+
+const badgeBgMap: Record<string, string> = {
+  yellow: 'bg-yellow text-ink',
+  pink: 'bg-pink text-ink',
+  teal: 'bg-teal text-ink',
+  blue: 'bg-blue text-white'
+};
+
+const filterButtons = [
+  { id: 'all', label: `ALL TRACKS (${PODCAST_AUDIO_PACK.length})`, inactiveClass: 'bg-cream text-ink' },
+  { id: 'intro-outro', label: 'INTRO & OUTRO', inactiveClass: 'bg-pink text-ink' },
+  { id: 'transitions', label: 'IN-BETWEEN BUMPERS', inactiveClass: 'bg-blue text-white' },
+  { id: 'beds', label: 'VOICEOVER BEDS (LOOP)', inactiveClass: 'bg-teal text-ink' },
+  { id: 'situations', label: 'SITUATIONS & STINGS', inactiveClass: 'bg-paper text-ink' }
+];
+---
+
+<section
+  id="podcast-soundboard"
+  class="py-16 md:py-24 bg-yellow border-b-[4px] border-ink relative overflow-hidden"
+  aria-labelledby="soundboard-heading"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <div class="section-number-badge bg-paper text-ink">
+            <span>FM.86 // PODCAST AUDIO PRODUCTION KIT</span>
+          </div>
+          <span class="inline-flex items-center gap-2 bg-ink text-teal font-mono text-xs font-bold px-3 py-1 border-[3px] border-ink shadow-[4px_4px_0px_#FFFDF9]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>44.1KHZ 16-BIT STEREO WAV • ROYALTY-FREE</span>
+          </span>
+        </div>
+        <h2 id="soundboard-heading" class="font-display text-3xl sm:text-5xl uppercase text-ink leading-[1.2] flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>FM.86 // Podcast</span>
+          <span class="inline-block whitespace-nowrap bg-paper px-3 py-0.5 border-[3px] border-ink shadow-[4px_4px_0px_#171717]">Sound Board</span>
+        </h2>
+      </div>
+
+      <p class="font-sans text-base font-medium text-ink/90 max-w-lg m-0">
+        Original 1980s Memphis synth intros, outros, transition bumpers, seamlessly looping voiceover beds, and situation-based cues for episode editing. Preview any pad or download studio WAV masters directly.
+      </p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="memphis-card-static bg-paper border-[4px] border-ink p-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter podcast audio tracks">
+        {filterButtons.map((btn, idx) => (
+          <button
+            type="button"
+            data-sound-filter={btn.id}
+            data-inactive-classes={btn.inactiveClass}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`font-mono text-xs font-bold px-3 py-1.5 border-[2.5px] border-ink shadow-[3px_3px_0px_#171717] cursor-pointer transition-transform active:translate-x-[2px] active:translate-y-[2px] ${
+              idx === 0 ? 'bg-ink text-yellow' : `${btn.inactiveClass} hover:bg-yellow hover:text-ink`
+            }`}
+          >
+            {btn.label}
+          </button>
+        ))}
+      </div>
+
+      <span class="font-mono text-xs font-bold text-ink bg-cream px-2.5 py-1 border-2 border-ink">
+        VOICE BED MIX TIP: -14 dB TO -18 dB UNDER SPEECH
+      </span>
+    </div>
+
+    <!-- 2-Column Interactive Soundboard Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-soundboard-grid>
+      {PODCAST_AUDIO_PACK.map((track) => (
+        <article
+          data-sound-pad
+          data-sound-category={track.category}
+          class="memphis-card bg-paper border-[3px] border-ink flex flex-col justify-between overflow-hidden"
+        >
+          <!-- Track Header Strip -->
+          <div class="bg-cream border-b-[3px] border-ink px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold">
+            <div class="flex items-center gap-2">
+              <span class={`px-2 py-0.5 border-2 border-ink ${badgeBgMap[track.accentColor]}`}>
+                {track.code}
+              </span>
+              <span class="bg-paper px-2 py-0.5 border border-ink text-ink uppercase">
+                {track.categoryLabel}
+              </span>
+              {track.loopable && (
+                <span class="bg-ink text-teal px-2 py-0.5 border border-ink">
+                  SEAMLESS LOOP
+                </span>
+              )}
+            </div>
+            <span class="text-ink/80">
+              {track.bpm} BPM • {track.musicalKey} • {track.durationLabel}
+            </span>
+          </div>
+
+          <!-- Track Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs font-bold text-blue uppercase mb-1">
+                SITUATION: {track.situation}
+              </p>
+              <h3 class="font-display text-xl uppercase text-ink mb-2 leading-snug">
+                {track.title}
+              </h3>
+              <p class="font-sans text-sm text-ink/85 leading-relaxed m-0">
+                {track.description}
+              </p>
+            </div>
+
+            <!-- Player Progress + Equalizer Bar -->
+            <div class="space-y-3 pt-2 border-t-2 border-ink/15">
+              <div class="w-full h-3 bg-cream border-2 border-ink overflow-hidden relative" aria-hidden="true">
+                <div
+                  data-sound-progress
+                  class={`h-full w-0 transition-[width] duration-100 ${
+                    track.accentColor === 'pink'
+                      ? 'bg-pink'
+                      : track.accentColor === 'teal'
+                        ? 'bg-teal'
+                        : track.accentColor === 'blue'
+                          ? 'bg-blue'
+                          : 'bg-yellow'
+                  }`}
+                ></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-sound-play
+                    aria-pressed="false"
+                    class="memphis-btn memphis-btn-teal text-xs py-1.5 px-3.5 cursor-pointer"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon-play>
+                      <polygon points="3,2 14,8 3,14" />
+                    </svg>
+                    <span data-sound-play-label>PLAY PAD</span>
+                  </button>
+
+                  {track.loopable && (
+                    <button
+                      type="button"
+                      data-sound-loop
+                      aria-pressed="true"
+                      class="font-mono text-[11px] font-bold px-2.5 py-1.5 border-2 border-ink bg-yellow text-ink cursor-pointer shadow-[2px_2px_0px_#171717]"
+                      title="Toggle seamless audio loop preview"
+                    >
+                      LOOP: ON
+                    </button>
+                  )}
+
+                  <span data-sound-time class="font-mono text-[11px] font-bold text-ink/75 ml-1">
+                    {track.durationLabel}
+                  </span>
+                </div>
+
+                <a
+                  href={track.fileUrl}
+                  download
+                  class="memphis-btn memphis-btn-white text-xs py-1.5 px-3 no-underline"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>WAV</span>
+                </a>
+              </div>
+
+              <!-- Native <audio> element ensures Astro base-path rewriter updates src on GitHub Pages -->
+              <audio
+                preload="none"
+                src={track.fileUrl}
+                loop={track.loopable}
+                data-sound-audio
+              ></audio>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  let soundboardAbort: AbortController | null = null;
+
+  const initPodcastSoundboard = () => {
+    if (soundboardAbort) {
+      soundboardAbort.abort();
+      soundboardAbort = null;
+    }
+
+    const section = document.getElementById('podcast-soundboard');
+    if (!section) return;
+
+    const controller = new AbortController();
+    soundboardAbort = controller;
+    const { signal } = controller;
+
+    const pads = Array.from(section.querySelectorAll<HTMLElement>('[data-sound-pad]'));
+    const filterBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-sound-filter]'));
+
+    let activeAudio: HTMLAudioElement | null = null;
+    let activePad: HTMLElement | null = null;
+
+    const resetPadUi = (pad: HTMLElement) => {
+      const btn = pad.querySelector<HTMLButtonElement>('[data-sound-play]');
+      const label = pad.querySelector<HTMLElement>('[data-sound-play-label]');
+      const progress = pad.querySelector<HTMLElement>('[data-sound-progress]');
+      if (btn) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('memphis-btn-pink');
+        btn.classList.add('memphis-btn-teal');
+      }
+      if (label) label.textContent = 'PLAY PAD';
+      if (progress) progress.style.width = '0%';
+      pad.classList.remove('ring-4', 'ring-ink');
+    };
+
+    const stopCurrent = () => {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      }
+      if (activePad) {
+        resetPadUi(activePad);
+      }
+      activeAudio = null;
+      activePad = null;
+    };
+
+    pads.forEach((pad) => {
+      const audio = pad.querySelector<HTMLAudioElement>('[data-sound-audio]');
+      const playBtn = pad.querySelector<HTMLButtonElement>('[data-sound-play]');
+      const playLabel = pad.querySelector<HTMLElement>('[data-sound-play-label]');
+      const loopBtn = pad.querySelector<HTMLButtonElement>('[data-sound-loop]');
+      const progressEl = pad.querySelector<HTMLElement>('[data-sound-progress]');
+
+      if (!audio || !playBtn) return;
+
+      playBtn.addEventListener(
+        'click',
+        () => {
+          const isSameAndPlaying = activeAudio === audio && !audio.paused;
+          stopCurrent();
+          if (isSameAndPlaying) return;
+
+          activeAudio = audio;
+          activePad = pad;
+          audio.play().catch(() => {
+            resetPadUi(pad);
+          });
+
+          playBtn.setAttribute('aria-pressed', 'true');
+          playBtn.classList.remove('memphis-btn-teal');
+          playBtn.classList.add('memphis-btn-pink');
+          if (playLabel) playLabel.textContent = 'STOP PAD';
+          pad.classList.add('ring-4', 'ring-ink');
+        },
+        { signal }
+      );
+
+      if (loopBtn) {
+        loopBtn.addEventListener(
+          'click',
+          () => {
+            audio.loop = !audio.loop;
+            loopBtn.setAttribute('aria-pressed', String(audio.loop));
+            loopBtn.textContent = audio.loop ? 'LOOP: ON' : 'LOOP: OFF';
+            loopBtn.classList.toggle('bg-yellow', audio.loop);
+            loopBtn.classList.toggle('bg-cream', !audio.loop);
+          },
+          { signal }
+        );
+      }
+
+      audio.addEventListener(
+        'timeupdate',
+        () => {
+          if (!progressEl || !audio.duration || !Number.isFinite(audio.duration)) return;
+          const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+          progressEl.style.width = `${pct.toFixed(1)}%`;
+        },
+        { signal }
+      );
+
+      audio.addEventListener(
+        'ended',
+        () => {
+          if (activeAudio === audio) {
+            stopCurrent();
+          }
+        },
+        { signal }
+      );
+    });
+
+    // Filter Buttons
+    filterBtns.forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const chosen = btn.getAttribute('data-sound-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            const inactiveClasses = (b.getAttribute('data-inactive-classes') || 'bg-paper text-ink').split(' ');
+            b.setAttribute('aria-pressed', String(active));
+            if (active) {
+              b.classList.remove(...inactiveClasses);
+              b.classList.add('bg-ink', 'text-yellow');
+            } else {
+              b.classList.remove('bg-ink', 'text-yellow');
+              b.classList.add(...inactiveClasses);
+            }
+          });
+
+          pads.forEach((pad) => {
+            const cat = pad.getAttribute('data-sound-category');
+            const show = chosen === 'all' || cat === chosen;
+            pad.classList.toggle('hidden', !show);
+            if (!show && activePad === pad) {
+              stopCurrent();
+            }
+          });
+        },
+        { signal }
+      );
+    });
+
+    document.addEventListener('astro:before-swap', stopCurrent, { once: true, signal });
+  };
+
+  initPodcastSoundboard();
+  document.addEventListener('astro:page-load', initPodcastSoundboard);
+</script>

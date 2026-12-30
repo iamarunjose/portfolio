@@ -1,0 +1,268 @@
+{
+  "name": "Arun Jose",
+  "headline": "Senior Software, Platform & AI Engineer | Kubernetes, Distributed Systems, Agentic AI & RAG",
+  "location": "Vejle, Denmark",
+  "email": "arunmathewg@outlook.com",
+  "linkedinUrl": "https://www.linkedin.com/in/arunjosegp",
+  "linkedinLabel": "linkedin.com/in/arunjosegp",
+  "profileSummary": "Systems-oriented Software, Platform, and AI Engineer with engineering experience across Siemens organisations (Siemens Energy, Siemens Gamesa, Siemens AG, Siemens Technology India) since 2017 across Germany, Denmark, and India. Architected Kubernetes/Helm delivery platforms, Ansible/AWX automation, GitLab CI/CD pipelines, and OpenTelemetry/Prometheus observability stacks for restricted industrial environments. Designed and evaluated a hybrid knowledge-graph and vector-RAG compliance system (Python, FastAPI, GraphQL, Neo4j, LangGraph, Azure OpenAI), raising retrieval Precision@5 from 0.49 to 0.68 (~38.8% relative gain) and cutting representative task time by 78.4% in master's thesis evaluation. Combines distributed backend engineering (Java, .NET, Python, Kafka, Airflow) with agentic AI prototyping (LangGraph, MCP, code knowledge graphs) to ship scalable, auditable enterprise systems.",
+  "skillGroups": [
+    {
+      "id": "applied-ai",
+      "title": "Agentic AI, RAG & Knowledge Engineering",
+      "accent": "pink",
+      "skills": [
+        "Agentic AI",
+        "LangGraph",
+        "Model Context Protocol (MCP)",
+        "Hybrid RAG (Graph + Vector)",
+        "Knowledge Graphs",
+        "Neo4j",
+        "Cypher",
+        "Ontology Modelling",
+        "LLM Integration",
+        "Azure OpenAI",
+        "Document & Attribute Extraction",
+        "Retrieval Evaluation",
+        "Provenance & Traceability"
+      ]
+    },
+    {
+      "id": "platform-delivery",
+      "title": "Platform Engineering, Kubernetes & IaC",
+      "accent": "teal",
+      "skills": [
+        "Kubernetes",
+        "MicroK8s",
+        "Helm",
+        "Docker",
+        "Ansible",
+        "AWX",
+        "GitLab CI/CD",
+        "Linux",
+        "Artifactory",
+        "Azure IoT Edge",
+        "Kubernetes RBAC",
+        "Secrets Management",
+        "Release & Deployment Validation"
+      ]
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems, Backend & Data",
+      "accent": "yellow",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "GraphQL",
+        "REST APIs",
+        "Java",
+        "C# / .NET",
+        "TypeScript",
+        "JavaScript",
+        "Apache Kafka",
+        "Apache Airflow",
+        "PostgreSQL",
+        "Microsoft SQL Server",
+        "SQL",
+        "MQTT"
+      ]
+    },
+    {
+      "id": "observability-enterprise",
+      "title": "Observability, Security & Enterprise Tooling",
+      "accent": "ink",
+      "skills": [
+        "OpenTelemetry",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Grafana Alloy",
+        "SNMP",
+        "Git",
+        "Power Apps / PCF (TypeScript)",
+        "Power Automate",
+        "Power BI / Power Query"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "siemens-energy-dk",
+      "role": "Software Engineer",
+      "company": "Siemens Energy",
+      "location": "Brande, Denmark",
+      "period": "March 2026–Present",
+      "accent": "yellow",
+      "bullets": [
+        "Architected the Ansible/AWX infrastructure-as-code foundation, modular configuration hierarchy, and GitLab CI/CD delivery pipelines for an industrial infrastructure-monitoring platform.",
+        "Implemented repeatable Kubernetes, MicroK8s, and Helm deployment architectures backed by Linux and Artifactory, enabling deterministic rollouts across restricted industrial environments.",
+        "Integrated an end-to-end observability stack combining Prometheus, Grafana, Loki, Grafana Alloy, OpenTelemetry, SNMP collectors, and alerting to expose infrastructure health and accelerate incident diagnostics.",
+        "Automated release-validation and deployment verification checks across configuration integrity, service health, Kubernetes RBAC and secrets-management boundaries, and integration interfaces to strengthen release reliability.",
+        "Designed and prototyped SDLC coding agents and reusable AI skills using Model Context Protocol (MCP) integrations and code knowledge graphs, grounding automated code changes, testing, and documentation in live repository structure.",
+        "Partnered with platform engineering and industrial operations teams to resolve deployment bottlenecks, clarify architectural requirements, and standardise delivery practices."
+      ]
+    },
+    {
+      "id": "siemens-gamesa-de",
+      "role": "Software Tool Developer (Part-Time / Working Student)",
+      "company": "Siemens Gamesa Renewable Energy",
+      "location": "Hamburg, Germany",
+      "period": "January 2023–February 2026",
+      "accent": "teal",
+      "bullets": [
+        "Built and shipped enterprise export-control and business-process applications using C# extensions, TypeScript (Power Apps Component Framework), JavaScript, Power Apps, and Power Automate, digitising manual compliance workflows.",
+        "Developed automated Power BI dashboards, Power Query transformations, and KPI reporting pipelines translating operational datasets into self-service analytics for stakeholders.",
+        "Owned requirements translation, technical documentation, and root-cause troubleshooting across document-driven enterprise workflows.",
+        "Completed a company-supervised master's thesis on hybrid knowledge-graph and vector-RAG compliance assistance, translating enterprise regulatory document requirements into an evaluated semantic retrieval framework."
+      ]
+    },
+    {
+      "id": "siemens-ag-de",
+      "role": "Software Engineer — Ecosystem & Marketplace Technologies (Part-Time / Working Student)",
+      "company": "Siemens AG",
+      "location": "Munich, Germany",
+      "period": "January–December 2022",
+      "accent": "pink",
+      "bullets": [
+        "Implemented Java/Swing plugin extensions for MagicDraw/Cameo, adding automated UML-to-XMI model export pipelines for cross-tool architecture interchange.",
+        "Contributed model-driven engineering integrations and GitLab CI/CD workflow automation supporting collaborative enterprise architecture modelling."
+      ]
+    },
+    {
+      "id": "siemens-gamesa-in",
+      "role": "Senior System Engineer",
+      "company": "Siemens Gamesa Renewable Energy",
+      "location": "Bengaluru, India",
+      "period": "October 2018–October 2021",
+      "accent": "ink",
+      "bullets": [
+        "Engineered and scaled distributed Java and .NET enterprise services communicating via REST APIs, Apache Kafka, Docker, and relational databases (PostgreSQL, Microsoft SQL Server) across international teams.",
+        "Built fault-tolerant Python and Apache Airflow data pipelines with automated monitoring and failure notifications, ensuring end-to-end data traceability.",
+        "Operated multi-environment releases (dev, test, production) and industrial edge deployments using Azure IoT Edge, Docker, and Linux for wind-turbine interface and operational systems.",
+        "Created SQL-backed analytics layers and Power BI KPI reporting connecting distributed technical systems to operational decision-making—earning three Siemens Gamesa Synergy of the Quarter awards (2019–2020)."
+      ]
+    },
+    {
+      "id": "siemens-tech-in",
+      "role": "Software Engineering Intern",
+      "company": "Siemens Technology India",
+      "location": "Bengaluru, India",
+      "period": "June–July 2017 and January–October 2018",
+      "accent": "teal",
+      "bullets": [
+        "Shipped feature enhancements, defect fixes, technical documentation, and release support across internal enterprise web and console applications."
+      ]
+    }
+  ],
+  "selectedProjects": [
+    {
+      "id": "hybrid-semantic-thesis",
+      "code": "PRJ-01 // MASTER'S THESIS",
+      "featured": true,
+      "title": "Hybrid Semantic Framework for Export Control Compliance — Master's Thesis",
+      "meta": "TU Chemnitz / Industry-Supervised Research | 2026",
+      "accent": "yellow",
+      "statusTag": "Research evaluation results (not company-wide production KPIs)",
+      "kpis": [
+        "Precision@5: 0.49 → 0.68 (~38.8% rel.)",
+        "Representative Task Time: -78.4%",
+        "Thesis Grade: 2.1 (German Scale)"
+      ],
+      "bullets": [
+        "Architected an end-to-end hybrid RAG and semantic reasoning platform using Python, FastAPI, GraphQL, Neo4j, LangGraph, and Azure OpenAI with automated document parsing and attribute extraction.",
+        "Modelled a regulatory ontology and Neo4j knowledge graph capturing policy fragments, licensing constraints, exceptions, and precedence/override rules to resolve multi-hop queries beyond flat vector search.",
+        "Benchmarked hybrid graph+vector retrieval against a vector-only baseline: Precision@5 rose from 0.49 to 0.68 (~38.8% relative gain), producing grounded, citation-traceable answers.",
+        "Validated decision-assistance efficiency in the thesis usability study, reducing representative task time by 78.4% (thesis research evaluation results, not company-wide production KPIs)."
+      ]
+    },
+    {
+      "id": "project-arc",
+      "code": "PRJ-02 // AGENTIC AI TOOLING",
+      "featured": false,
+      "title": "Project Arc — AI Developer Tooling",
+      "meta": "Concept & Early Prototypes | 2026",
+      "accent": "pink",
+      "statusTag": "Open-source release planned",
+      "kpis": [],
+      "bullets": [
+        "Designing and prototyping LangGraph-based developer tooling that supplies coding agents with structured codebase context rather than flat file retrieval.",
+        "Exploring structured repository context patterns to improve agent reliability across code changes, testing, and technical documentation workflows."
+      ]
+    },
+    {
+      "id": "dac-pdlh-mqtt",
+      "code": "PRJ-03 // DISTRIBUTED TELEMETRY",
+      "featured": false,
+      "title": "DAC PDLH MQTT — Wind Farm Telemetry",
+      "meta": "2025–2026",
+      "accent": "teal",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Contributed to an industrial MQTT telemetry architecture transmitting operational data from distributed wind turbines, SCADA systems, and Elspec field devices to central headquarters.",
+        "Focused on reliable edge-to-headquarters telemetry integration across heterogeneous wind-farm data sources."
+      ]
+    },
+    {
+      "id": "export-control-tool",
+      "code": "PRJ-04 // WORKFLOW & PCF",
+      "featured": false,
+      "title": "Export Control Tool",
+      "meta": "Part-Time / Working Student Project | 2023–2025",
+      "accent": "ink",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Built an enterprise export-control workflow application using Microsoft Power Apps, custom TypeScript Power Apps Component Framework (PCF) controls, Power Automate, and C# extensions to digitise manual compliance processes.",
+        "Integrated Power BI dashboards and Power Query transformations to give compliance and business stakeholders transparent KPI visibility across document-driven workflows."
+      ]
+    },
+    {
+      "id": "wind-systems-scada",
+      "code": "PRJ-05 // WIND SYSTEMS & SCADA",
+      "featured": false,
+      "title": "Siemens Turbine Interface Computer & WPPM SCADA",
+      "meta": "2018–2021",
+      "accent": "yellow",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Delivered software engineering contributions to the Siemens Turbine Interface Computer platform (2019–2021), supporting industrial wind-turbine operational systems and multi-environment deployments.",
+        "Contributed software engineering, debugging, and release support to the WPPM Wind Farm SCADA system (2018) within international Siemens engineering teams."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Web Engineering",
+      "institution": "Technische Universität Chemnitz, Germany",
+      "year": "2026",
+      "details": "Final grade: 2.2 (German scale); thesis grade: 2.1.",
+      "accent": "yellow"
+    },
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "St. Aloysius Institute of Education, Mangalore, India",
+      "year": "2018",
+      "details": "",
+      "accent": "teal"
+    },
+    {
+      "degree": "Bachelor of Commerce, Computer Applications",
+      "institution": "Kristu Jyoti College, India",
+      "year": "2015",
+      "details": "",
+      "accent": "pink"
+    }
+  ],
+  "recognitionAndAdditional": [
+    "Co-Founder & Director, Ad Hoc Healthcare Supply and Services Private Limited, India — healthcare technology venture.",
+    "3× Siemens Gamesa Synergy of the Quarter Award: Infrastructure Tools (2019), Interface Computer (2020), Project KPI (2020).",
+    "Member, European Youth Parliament (EYP); Participant, European Youth Event (EYE), 2023."
+  ],
+  "languages": [
+    { "name": "English", "level": "Professional Working", "accent": "yellow" },
+    { "name": "Malayalam", "level": "Native", "accent": "teal" }
+  ]
+}

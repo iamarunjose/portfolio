@@ -1,13 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BroadcastSection from '../components/BroadcastSection.astro';
+import PodcastSoundboard from '../components/PodcastSoundboard.astro';
 import PaperEdgeDivider from '../components/PaperEdgeDivider.astro';
 import { PROFILE, SPEAKER_KIT } from '../data/portfolio';
+import SITE_SECTIONS from '../config/sections.json';
 ---
 
 <Layout
   title="Podcast, Tech Talks & YouTube — Arun Jose"
   description="Arun Jose's Broadcast Studio: YouTube engineering deep-dives, Systems & Signals FM podcast episodes, conference tech talks, and speaker kit."
+  noindex={!SITE_SECTIONS.media}
 >
   <!-- Page Header Band -->
   <section class="bg-yellow border-b-[4px] border-ink py-14 sm:py-18 pattern-grid">
@@ -44,6 +47,9 @@ import { PROFILE, SPEAKER_KIT } from '../data/portfolio';
           <a href="#talks-stage" class="memphis-btn memphis-btn-white text-xs">
             🎤 Conference &amp; Talk Log
           </a>
+          <a href="#podcast-soundboard" class="memphis-btn memphis-btn-yellow text-xs">
+            FM.86 Music &amp; Soundboard
+          </a>
           <a href="#speaker-kit" class="memphis-btn memphis-btn-blue text-xs">
             📋 Speaker Rider &amp; Bio
           </a>
@@ -55,7 +61,12 @@ import { PROFILE, SPEAKER_KIT } from '../data/portfolio';
   <!-- Main Broadcast Section (Full Archive) -->
   <BroadcastSection compact={false} />
 
-  <PaperEdgeDivider topColor="cream" bottomColor="teal" variant="notched" direction="left" />
+  <PaperEdgeDivider topColor="cream" bottomColor="yellow" variant="scrapbook" direction="right" />
+
+  <!-- FM.86 1980s Memphis Podcast Music Kit & Interactive Soundboard -->
+  <PodcastSoundboard />
+
+  <PaperEdgeDivider topColor="yellow" bottomColor="teal" variant="notched" direction="left" />
 
   <!-- Speaker Rider & Press Kit (SPEAKER_KIT.86) -->
   <section id="speaker-kit" class="bg-teal py-16 md:py-24 border-b-[4px] border-ink" aria-labelledby="speaker-kit-heading">

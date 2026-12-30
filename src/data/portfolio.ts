@@ -645,4 +645,504 @@ export const SPEAKER_KIT = {
     'Arun Jose is a Software Engineer at Siemens Energy in Denmark and holds an MSc in Web Engineering from TU Chemnitz, Germany. His work bridges resilient platform engineering, infrastructure observability, and applied AI research in Knowledge Graphs and Hybrid Retrieval-Augmented Generation. Beyond engineering, he shares systems insights through his YouTube channel, podcast, and technical talks.'
 };
 
+export interface PodcastAudioTrack {
+  id: string;
+  code: string;
+  title: string;
+  category: 'intro-outro' | 'transitions' | 'beds' | 'situations';
+  categoryLabel: string;
+  situation: string;
+  bpm: number;
+  musicalKey: string;
+  durationLabel: string;
+  loopable: boolean;
+  accentColor: 'yellow' | 'pink' | 'teal' | 'blue';
+  fileUrl: string;
+  description: string;
+}
+
+export const PODCAST_AUDIO_PACK: PodcastAudioTrack[] = [
+  {
+    id: 'main-intro-theme',
+    code: 'SFX-01',
+    title: 'Main Show Intro Theme (1986 Synth Brass)',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Episode Opening & Cold Open',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:20',
+    loopable: false,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/01-main-intro-theme.wav',
+    description:
+      'Simmons hex tom roll, signature 1986 Juno brass stabs, driving SH-101 synth bass, gated snare groove, and a warm final sustain bar ready for voice drop-in.'
+  },
+  {
+    id: 'outro-credits-groove',
+    code: 'SFX-02',
+    title: 'Outro & Subscribe Credits Groove',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Closing CTA & Links',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:22',
+    loopable: false,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/02-outro-credits-groove.wav',
+    description:
+      'Warm reprise of the main intro progression featuring glassy DX7 electric piano arpeggios, mellow Juno pad chords, and a smooth studio fade-out.'
+  },
+  {
+    id: 'segment-transition-bumper',
+    code: 'SFX-03',
+    title: 'Segment Transition Bumper',
+    category: 'transitions',
+    categoryLabel: 'Transitions',
+    situation: 'In-Between Chapters',
+    bpm: 122,
+    musicalKey: 'F Major',
+    durationLabel: '0:06',
+    loopable: false,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/03-segment-transition-bumper.wav',
+    description:
+      'Neon broadcast whoosh into a Simmons tom cascade and bright DX7 brass chord turnaround to cleanly separate podcast chapters.'
+  },
+  {
+    id: 'quick-stinger-pop',
+    code: 'SFX-04',
+    title: 'Quick Topic Stinger Pop',
+    category: 'transitions',
+    categoryLabel: 'Transitions',
+    situation: 'Rapid Cuts & Visual Pop-Ups',
+    bpm: 126,
+    musicalKey: 'C Major',
+    durationLabel: '0:03',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/04-quick-stinger-pop.wav',
+    description:
+      'Punchy 8-bit triad flourish paired with a retro cowbell rimshot pop for fast scene switches, screen graphics, and short-form video reels.'
+  },
+  {
+    id: 'storytelling-bed-loop',
+    code: 'SFX-05',
+    title: 'Storytelling & Career Narrative Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Storytelling / Career Log',
+    bpm: 96,
+    musicalKey: 'Ab Major',
+    durationLabel: '0:20 LOOP',
+    loopable: true,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/05-storytelling-bed-loop.wav',
+    description:
+      'Low-passed warm 1986 Juno pads, mellow DX7 keys, and soft muted bass engineered with an open midrange so spoken narration sits clearly on top.'
+  },
+  {
+    id: 'deep-tech-focus-bed',
+    code: 'SFX-06',
+    title: 'Deep-Tech & Architecture Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'AI / Systems Deep-Dive',
+    bpm: 108,
+    musicalKey: 'D Minor',
+    durationLabel: '0:18 LOOP',
+    loopable: true,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/06-deep-tech-focus-bed.wav',
+    description:
+      'Modular Neo-Brutalist 8th-note arpeggio, steady minimal sub-pulse, and subtle telemetry sonar blips tailored for Knowledge Graph and SRE segments.'
+  },
+  {
+    id: 'eureka-aha-moment',
+    code: 'SFX-07',
+    title: 'Eureka! Key Insight & Pro-Tip Cue',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Aha! Lesson Highlight',
+    bpm: 120,
+    musicalKey: 'G Major',
+    durationLabel: '0:03.5',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/07-eureka-aha-moment.wav',
+    description:
+      'Sparkling ascending DX7 FM bell cascade blooming into a warm Gmaj9 Juno synth swell to spotlight pivotal takeaways and advice.'
+  },
+  {
+    id: 'plot-twist-mistake-cue',
+    code: 'SFX-08',
+    title: 'Plot Twist & Production Incident Cue',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Mistake / Dramatic Twist',
+    bpm: 114,
+    musicalKey: 'C Minor',
+    durationLabel: '0:04',
+    loopable: false,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/08-plot-twist-mistake-cue.wav',
+    description:
+      'Dramatic gated snare impact, diminished synth brass stab, and descending analog bass slide for outage stories or job-search mistakes.'
+  },
+  {
+    id: 'funny-awkward-memphis',
+    code: 'SFX-09',
+    title: 'Culture Shock Sitcom Bounce',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Funny / Culture Shock Moment',
+    bpm: 124,
+    musicalKey: 'Bb Major',
+    durationLabel: '0:04.5',
+    loopable: false,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/09-funny-awkward-memphis.wav',
+    description:
+      'Playful 1980s slap-synth bassline, cheeky square-wave whistle melody, and double-cowbell bounce for lighthearted culture-shock anecdotes.'
+  },
+  {
+    id: 'coffee-chat-interview-bed',
+    code: 'SFX-10',
+    title: 'Coffee Chat & Guest Interview Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Guest Intros / Casual Q&A',
+    bpm: 102,
+    musicalKey: 'Eb Major',
+    durationLabel: '0:19 LOOP',
+    loopable: true,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/10-coffee-chat-interview-bed.wav',
+    description:
+      'Breezy 1986 City-Pop DX7 electric piano chords, warm melodic bass, and light brushed hi-hat shuffle for guest introductions and relaxed chats.'
+  },
+  {
+    id: 'cold-open-hook-teaser',
+    code: 'SFX-11',
+    title: 'Cold Open Hook & Reel Teaser (Synth Brass)',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Reels / Tight Episode Hooks',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:12',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/11-cold-open-hook-teaser.wav',
+    description:
+      'Punchy 12-second distillation of Track 01: Simmons tom roll, signature Cm–Ab–Fm–G Juno brass stabs, SH-101 octave bass, and host voiceover drop-in sustain.'
+  },
+  {
+    id: 'episode-hype-outro-anthem',
+    code: 'SFX-12',
+    title: 'High-Energy Outro Anthem (Synth Brass)',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Upbeat Closing CTA & End Screen',
+    bpm: 118,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:20',
+    loopable: false,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/12-episode-hype-outro-anthem.wav',
+    description:
+      'Full-drive closing twin of the main intro theme with soaring arcade harmony melody, SH-101 octave groove, and a final Ebmaj9 bell sustain.'
+  },
+  {
+    id: 'synth-brass-chapter-slam',
+    code: 'SFX-13',
+    title: 'Synth Brass Chapter Slam Bumper',
+    category: 'transitions',
+    categoryLabel: 'Transitions',
+    situation: 'Major Chapter & Act Switches',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:06',
+    loopable: false,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/13-synth-brass-chapter-slam.wav',
+    description:
+      'Signature Track 01 turnaround: neon whoosh into 5-hit L→R Simmons toms, Cm7–G7 Juno brass bounce, and resonant Cm9 bell finish.'
+  },
+  {
+    id: 'fast-rewind-whoosh-cut',
+    code: 'SFX-14',
+    title: 'Fast Rewind & Flashback Stinger',
+    category: 'transitions',
+    categoryLabel: 'Transitions',
+    situation: 'Flashbacks & Fast Scene Cuts',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:03',
+    loopable: false,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/14-fast-rewind-whoosh-cut.wav',
+    description:
+      'Tight 3-second reverse-then-forward synth sweep, triple Simmons tom roll, sharp Cm7 brass punch, and DX7 shimmer for instant scene resets.'
+  },
+  {
+    id: 'driving-tech-narrative-bed',
+    code: 'SFX-15',
+    title: 'Driving 1986 Tech Narrative Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Upbeat Engineering Storytelling',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:16 LOOP',
+    loopable: true,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/15-driving-tech-narrative-bed.wav',
+    description:
+      'Seamless loop of Track 01’s exact Cm–Ab–Fm–G groove and SH-101 octave bassline low-passed cleanly so energetic voice narration stays crystal clear.'
+  },
+  {
+    id: 'brixo-robotics-lab-bed',
+    code: 'SFX-16',
+    title: 'BRIXO Robotics & Hardware Lab Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'BRIXO Build Logs & Hardware Demos',
+    bpm: 116,
+    musicalKey: 'F Minor',
+    durationLabel: '0:17 LOOP',
+    loopable: true,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/16-brixo-robotics-lab-bed.wav',
+    description:
+      'Seamless synthwave pocket for BRIXO robotics episodes pairing an F Minor SH-101 octave bass groove, cowbell pulse, and mechanical DX7 arpeggios.'
+  },
+  {
+    id: 'ai-agent-mission-bed',
+    code: 'SFX-17',
+    title: 'AI Agent & Code Graph Mission Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Agentic AI & Architecture Demos',
+    bpm: 120,
+    musicalKey: 'C Minor',
+    durationLabel: '0:16 LOOP',
+    loopable: true,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/17-ai-agent-mission-bed.wav',
+    description:
+      'Seamless cyber-mission synthwave loop built for multi-agent workflows, AST code graphs, and Hybrid RAG walkthroughs.'
+  },
+  {
+    id: 'career-win-level-up-fanfare',
+    code: 'SFX-18',
+    title: 'Career Win & Level-Up Fanfare',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Job Offer / Shipped Milestone Win',
+    bpm: 120,
+    musicalKey: 'Eb Major',
+    durationLabel: '0:05',
+    loopable: false,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/18-career-win-level-up-fanfare.wav',
+    description:
+      'Triumphant Simmons tom pickup into Ab–Bb–Eb Juno synth brass, soaring arcade fanfare lead, and ascending DX7 chimes.'
+  },
+  {
+    id: 'breaking-news-alert-sting',
+    code: 'SFX-19',
+    title: 'Breaking AI News & Hot-Take Sting',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Industry News / Bold Opinion Cue',
+    bpm: 122,
+    musicalKey: 'C Minor',
+    durationLabel: '0:04.5',
+    loopable: false,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/19-breaking-news-alert-sting.wav',
+    description:
+      'Urgent 1986 broadcast headline cue with double gated-snare impact, staccato Juno brass cadence, and crisp DX7 newsroom bells.'
+  },
+  {
+    id: 'cliffhanger-suspense-riser',
+    code: 'SFX-20',
+    title: 'Cliffhanger & Next-Episode Suspense Riser',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Cliffhanger / Next Episode Tease',
+    bpm: 118,
+    musicalKey: 'C Minor',
+    durationLabel: '0:06',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/20-cliffhanger-suspense-riser.wav',
+    description:
+      'Rising filter whoosh, relentless pulsing SH-101 octave tension, brooding G7sus4 Juno brass build, and dramatic gated-snare stop.'
+  },
+  {
+    id: 'inspiration-sunrise-anthem-bed',
+    code: 'SFX-21',
+    title: 'Inspiration & Sunrise Anthem Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Inspiration / Vision & Dreaming Big',
+    bpm: 114,
+    musicalKey: 'Eb Major',
+    durationLabel: '0:17 LOOP',
+    loopable: true,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/21-inspiration-sunrise-anthem-bed.wav',
+    description:
+      'Uplifting EbMaj7 Juno-106 swells, Track-01 SH-101 octave bass, ascending DX7 shimmer bells, and a warm inspiring arcade melody lift.'
+  },
+  {
+    id: 'motivation-unstoppable-drive-bed',
+    code: 'SFX-22',
+    title: 'Motivation & Unstoppable Drive Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Motivation / Discipline & Momentum',
+    bpm: 122,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:16 LOOP',
+    loopable: true,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/22-motivation-unstoppable-drive-bed.wav',
+    description:
+      'Relentless 8th-note SH-101 octave drive, punchy Juno brass stabs, LinnDrum montage pocket, and a Simmons tom turnaround for grit stories.'
+  },
+  {
+    id: 'curiosity-mystery-discovery-bed',
+    code: 'SFX-23',
+    title: 'Curiosity & Discovery Mystery Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Curiosity / "How Does That Work?"',
+    bpm: 112,
+    musicalKey: 'C Dorian',
+    durationLabel: '0:17 LOOP',
+    loopable: true,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/23-curiosity-mystery-discovery-bed.wav',
+    description:
+      'Airy C-Dorian Juno pads paired with inquisitive syncopated DX7 FM plucks and a bouncy SH-101 pocket built for rabbit-hole deep dives.'
+  },
+  {
+    id: 'wonder-curiosity-spark-cue',
+    code: 'SFX-24',
+    title: 'Wonder & Curiosity Spark Cue',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Curiosity Spark / Mind-Blown Reveal',
+    bpm: 118,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:05',
+    loopable: false,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/24-wonder-curiosity-spark-cue.wav',
+    description:
+      'Rising filter whoosh and Simmons tom pickup blooming from Cm9 into EbMaj9 with a sparkling upward DX7 bell cascade for surprising insights.'
+  },
+  {
+    id: 'honest-reflection-heart-bed',
+    code: 'SFX-25',
+    title: 'Honest Reflection & Real Talk Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Deep Reflection / Honest Real Talk',
+    bpm: 104,
+    musicalKey: 'C Minor',
+    durationLabel: '0:18 LOOP',
+    loopable: true,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/25-honest-reflection-heart-bed.wav',
+    description:
+      'Slow cinematic Juno-106 pads, deep sustained SH-101 sub-bass, gentle DX7 electric piano chimes, and a soft half-time pulse for candid talks.'
+  },
+  {
+    id: 'motivation-bold-challenge-cue',
+    code: 'SFX-26',
+    title: 'Bold Challenge & Pep-Talk CTA Cue',
+    category: 'situations',
+    categoryLabel: 'Situations',
+    situation: 'Bold Challenge / Listener Pep-Talk',
+    bpm: 122,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:04.5',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/26-motivation-bold-challenge-cue.wav',
+    description:
+      'Snappy Simmons tom cascade launching into a climbing Cm7–Ab–Bb–EbMaj9 Juno brass progression and summit chimes for inspiring listener challenges.'
+  },
+  {
+    id: 'modern80s-inspiration-anthem',
+    code: 'SFX-27',
+    title: 'Modern 80s Inspiration Synthwave Anthem',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Modern 80s Inspiration / Vision Reel',
+    bpm: 120,
+    musicalKey: 'Eb Major',
+    durationLabel: '0:20',
+    loopable: false,
+    accentColor: 'yellow',
+    fileUrl: '/podcast-audio/27-modern80s-inspiration-anthem.wav',
+    description:
+      'Nu-Synthwave 1980s Memphis anthem featuring a rising stereo supersaw swell, sidechain-pumping EbMaj7 drop, wide 80s clap/snare, and soaring lead melody.'
+  },
+  {
+    id: 'modern80s-inspiration-bed-loop',
+    code: 'SFX-28',
+    title: 'Modern 80s Inspiration Voiceover Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Modern 80s Inspiration Voiceover',
+    bpm: 116,
+    musicalKey: 'Eb Major',
+    durationLabel: '0:17 LOOP',
+    loopable: true,
+    accentColor: 'teal',
+    fileUrl: '/podcast-audio/28-modern80s-inspiration-bed-loop.wav',
+    description:
+      'Seamless breathing Synthwave bed with warm low-passed supersaw pads, silky sidechained sub-bass, and sparkling L/R plucks mixed cleanly under narration.'
+  },
+  {
+    id: 'modern80s-motivation-anthem',
+    code: 'SFX-29',
+    title: 'Modern 80s Motivation & Drive Anthem',
+    category: 'intro-outro',
+    categoryLabel: 'Intro & Outro',
+    situation: 'Modern 80s Motivation / High-Drive Intro',
+    bpm: 124,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:19',
+    loopable: false,
+    accentColor: 'pink',
+    fileUrl: '/podcast-audio/29-modern80s-motivation-anthem.wav',
+    description:
+      'High-octane modern 1980s Synthwave theme pairing a filtered sub-bass buildup with sidechain-pumping supersaw brass, 4-on-the-floor punch, and heroic hook.'
+  },
+  {
+    id: 'modern80s-motivation-bed-loop',
+    code: 'SFX-30',
+    title: 'Modern 80s Motivation & Momentum Bed',
+    category: 'beds',
+    categoryLabel: 'Voiceover Beds',
+    situation: 'Modern 80s Motivation & Momentum Talk',
+    bpm: 124,
+    musicalKey: 'C Minor / Eb Maj',
+    durationLabel: '0:15 LOOP',
+    loopable: true,
+    accentColor: 'blue',
+    fileUrl: '/podcast-audio/30-modern80s-motivation-bed-loop.wav',
+    description:
+      'Seamless Nu-Synthwave momentum pocket with tight 8th-note sub-bass, low-passed pumping supersaw chords, and a Simmons tom loop turnaround.'
+  }
+];
+
+
 

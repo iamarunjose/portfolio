@@ -16,6 +16,7 @@ import {
   ENGINEERING_PHILOSOPHY,
   PHOTOGRAPHY_FRAMES
 } from '../data/portfolio';
+import SITE_SECTIONS from '../config/sections.json';
 
 const writingEntries = (await getCollection('writing')).sort(
   (a, b) => a.data.order - b.data.order
@@ -129,7 +130,7 @@ const colorClasses = {
 
           <!-- Primary Hero CTA Buttons -->
           <div class="boot-stagger boot-stagger-4 flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projects" class="memphis-btn memphis-btn-yellow text-sm sm:text-base px-7 py-4">
+            <a href={SITE_SECTIONS.projects ? '#projects' : '#experience'} class="memphis-btn memphis-btn-yellow text-sm sm:text-base px-7 py-4">
               <span>View My Work</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -137,9 +138,11 @@ const colorClasses = {
               <span>About Me</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a href="/projects" class="memphis-btn memphis-btn-cream text-xs sm:text-sm px-5 py-4">
-              <span>All Case Studies</span>
-            </a>
+            {SITE_SECTIONS.projects && (
+              <a href="/projects" class="memphis-btn memphis-btn-cream text-xs sm:text-sm px-5 py-4">
+                <span>All Case Studies</span>
+              </a>
+            )}
           </div>
 
           <!-- Quick Domain Matrix Pills -->
@@ -203,6 +206,8 @@ const colorClasses = {
     </div>
   </section>
 
+  {SITE_SECTIONS.projects && (
+    <>
   <!-- =====================================================================
        3. FEATURED PROJECTS SECTION (Vintage Printed Panels)
        ===================================================================== -->
@@ -248,6 +253,8 @@ const colorClasses = {
 
   <!-- Paper-Edge Transition: Cream -> Teal (Animation 7) -->
   <PaperEdgeDivider topColor="cream" bottomColor="teal" variant="scrapbook" direction="left" />
+    </>
+  )}
 
   <!-- =====================================================================
        4. EXPERIENCE SECTION (Vibrant Teal Horizontal Band + Career Logbook)
@@ -380,20 +387,29 @@ const colorClasses = {
               Focus: {PROFILE.education.focus}. Master's research investigated a Hybrid Semantic Framework for Export Control Compliance.
             </p>
           </div>
-          <div class="lg:col-span-4 flex lg:justify-end">
-            <a href="/research" class="memphis-btn memphis-btn-cream text-xs sm:text-sm">
-              <span>Inspect Thesis Research</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          {SITE_SECTIONS.research && (
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <a href="/research" class="memphis-btn memphis-btn-cream text-xs sm:text-sm">
+                <span>Inspect Thesis Research</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Paper-Edge Transition: Teal -> Cream (Animation 7) -->
-  <PaperEdgeDivider topColor="teal" bottomColor="cream" variant="notched" direction="right" />
+  <!-- Paper-Edge Transition: Teal -> Next Visible Band (Animation 7) -->
+  <PaperEdgeDivider
+    topColor="teal"
+    bottomColor={!SITE_SECTIONS.research && SITE_SECTIONS.writing ? 'yellow' : 'cream'}
+    variant="notched"
+    direction="right"
+  />
 
+  {SITE_SECTIONS.research && (
+    <>
   <!-- =====================================================================
        5. RESEARCH SECTION (Interactive Knowledge Graph + Semantic & AI Systems)
        ===================================================================== -->
@@ -455,7 +471,11 @@ const colorClasses = {
 
   <!-- Paper-Edge Transition: Cream -> Yellow (Animation 7) -->
   <PaperEdgeDivider topColor="cream" bottomColor="yellow" variant="deckle" direction="left" />
+    </>
+  )}
 
+  {SITE_SECTIONS.writing && (
+    <>
   <!-- =====================================================================
        6. WRITING SECTION (Yellow Horizontal Band + MDX Technical Blog)
        ===================================================================== -->
@@ -520,7 +540,11 @@ const colorClasses = {
 
   <!-- Paper-Edge Transition: Yellow -> Cream (Animation 7) -->
   <PaperEdgeDivider topColor="yellow" bottomColor="cream" variant="scrapbook" direction="right" />
+    </>
+  )}
 
+  {SITE_SECTIONS.media && (
+    <>
   <!-- =====================================================================
        6B. BROADCAST STUDIO // PODCAST, TECH TALKS & YOUTUBE
        ===================================================================== -->
@@ -528,6 +552,8 @@ const colorClasses = {
 
   <!-- Paper-Edge Transition: Cream -> Cream/Notched -->
   <PaperEdgeDivider topColor="cream" bottomColor="cream" variant="notched" direction="left" />
+    </>
+  )}
 
   <!-- =====================================================================
        7. ABOUT & PHOTOGRAPHY PREVIEW SECTION (Cream Magazine Spread)

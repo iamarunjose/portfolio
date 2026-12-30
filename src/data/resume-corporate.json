@@ -1,0 +1,237 @@
+{
+  "name": "Arun Jose",
+  "headline": "Software, Platform & AI Infrastructure Engineer | Kubernetes, Distributed Systems & Applied AI",
+  "location": "Vejle, Denmark",
+  "email": "arunmathewg@outlook.com",
+  "phone": "+45 50 27 47 73",
+  "linkedinUrl": "https://www.linkedin.com/in/arunjosegp",
+  "linkedinLabel": "linkedin.com/in/arunjosegp",
+  "githubPlaceholder": "[GitHub: github.com/your-handle]",
+  "portfolioUrl": "https://iamarunjose.github.io/portfolio/",
+  "portfolioLabel": "iamarunjose.github.io/portfolio",
+  "profileSummary": "Software and platform engineer with experience across Siemens organisations in Denmark, Germany, and India since 2017, focused on Kubernetes platform engineering, distributed systems, and AI infrastructure. At Siemens Energy, established Ansible/AWX automation, MicroK8s/Helm deployments, GitLab CI/CD pipelines, and Prometheus/Grafana/OpenTelemetry observability for restricted industrial environments. Built distributed Java, .NET, Python, Kafka, and Airflow systems in production, and designed an evaluated hybrid knowledge-graph and vector-RAG system (Neo4j, LangGraph, FastAPI, Azure OpenAI) achieving 0.68 Precision@5 (+38.8% vs. vector baseline) in master's thesis research.",
+  "skillGroups": [
+    {
+      "id": "platform-infrastructure",
+      "title": "Platform & Infrastructure",
+      "skills": [
+        "Kubernetes",
+        "MicroK8s",
+        "Helm",
+        "Docker",
+        "Ansible",
+        "AWX",
+        "GitLab CI/CD",
+        "Linux",
+        "Artifactory",
+        "Azure IoT Edge",
+        "RBAC & Secrets"
+      ]
+    },
+    {
+      "id": "backend-distributed",
+      "title": "Backend & Distributed",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "GraphQL",
+        "REST APIs",
+        "Java",
+        "C# / .NET",
+        "TypeScript",
+        "Apache Kafka",
+        "Apache Airflow",
+        "MQTT"
+      ]
+    },
+    {
+      "id": "ai-infrastructure",
+      "title": "AI Infrastructure",
+      "skills": [
+        "Hybrid RAG",
+        "Knowledge Graphs",
+        "Neo4j",
+        "Cypher",
+        "Ontology Modelling",
+        "LangGraph",
+        "Model Context Protocol (MCP)",
+        "Azure OpenAI"
+      ]
+    },
+    {
+      "id": "observability-data",
+      "title": "Observability & Data",
+      "skills": [
+        "OpenTelemetry",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Grafana Alloy",
+        "SNMP",
+        "PostgreSQL",
+        "Microsoft SQL Server",
+        "SQL",
+        "Git"
+      ]
+    },
+    {
+      "id": "enterprise-tooling",
+      "title": "Enterprise Tooling",
+      "skills": [
+        "Power Apps",
+        "Power Apps Component Framework (PCF)",
+        "Power Automate",
+        "Power BI",
+        "Power Query",
+        "JavaScript"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "siemens-energy-dk",
+      "role": "Software Engineer (Full-Time)",
+      "company": "Siemens Energy",
+      "location": "Brande, Denmark",
+      "period": "March 2026–Present",
+      "bullets": [
+        "Standardised infrastructure provisioning for an industrial monitoring product by establishing a reusable Ansible/AWX configuration architecture and GitLab CI/CD workflows.",
+        "Enabled repeatable deployments in restricted industrial environments by building Kubernetes, MicroK8s, and Helm release packages backed by Linux and Artifactory while collaborating with engineering and operations teams.",
+        "Integrated Prometheus, Grafana, Loki, Grafana Alloy, OpenTelemetry, SNMP collectors, and alerting to make infrastructure behaviour diagnosable.",
+        "Built release-validation and deployment checks across configuration, service health, Kubernetes RBAC, secrets management, and integration boundaries to catch issues prior to release.",
+        "Prototyped SDLC coding agents and reusable AI skills exploring MCP integrations and code knowledge graphs for repository-aware development workflows."
+      ]
+    },
+    {
+      "id": "siemens-gamesa-de",
+      "role": "Software Tool Developer (Working Student)",
+      "company": "Siemens Gamesa Renewable Energy",
+      "location": "Hamburg, Germany",
+      "period": "January 2023–February 2026",
+      "bullets": [
+        "Digitised manual document-driven compliance and business workflows by building Power Apps, Power Automate automations, JavaScript, and C# extensions.",
+        "Enabled self-service operational analytics for business stakeholders by developing Power BI dashboards, Power Query transformations, and KPI reporting pipelines.",
+        "Translated business requirements into maintainable, documented solutions and troubleshot application behaviour across workflows."
+      ]
+    },
+    {
+      "id": "siemens-ag-de",
+      "role": "Software Engineer — Ecosystem & Marketplace Technologies (Working Student)",
+      "company": "Siemens AG",
+      "location": "Munich, Germany",
+      "period": "January–December 2022",
+      "bullets": [
+        "Enabled cross-tool architecture interchange by building Java/Swing extensions for MagicDraw/Cameo with UML-to-XMI export functionality.",
+        "Supported collaborative enterprise architecture modelling by contributing model-driven engineering integrations and GitLab CI/CD workflows."
+      ]
+    },
+    {
+      "id": "siemens-gamesa-in",
+      "role": "Senior System Engineer (Full-Time)",
+      "company": "Siemens Gamesa Renewable Energy",
+      "location": "Bengaluru, India",
+      "period": "October 2018–October 2021",
+      "bullets": [
+        "Engineered distributed Java and .NET enterprise services across international teams by building REST APIs, Apache Kafka messaging, Docker containers, and PostgreSQL / Microsoft SQL Server backends.",
+        "Established monitored data-processing and multi-environment releases (dev, test, production) by building Python/Apache Airflow pipelines with failure alerting and deploying industrial edge workloads on Azure IoT Edge, Docker, and Linux.",
+        "Connected distributed operational systems to business KPI reporting—earning Siemens Gamesa Synergy of the Quarter (Project KPI, 2020)—by delivering SQL-backed analytics and Power BI reporting across international release teams."
+      ]
+    },
+    {
+      "id": "siemens-tech-in",
+      "role": "Software Engineering Intern (Internship)",
+      "company": "Siemens Technology India",
+      "location": "Bengaluru, India",
+      "period": "June–July 2017 & January–October 2018",
+      "bullets": [
+        "Delivered feature enhancements, defect fixes, technical documentation, and release support across internal web and console applications."
+      ]
+    }
+  ],
+  "selectedProjects": [
+    {
+      "id": "hybrid-semantic-thesis",
+      "code": "PRJ-01",
+      "featured": true,
+      "title": "Hybrid Semantic Framework for Export Control Compliance",
+      "meta": "Master's Thesis · TU Chemnitz / Industry-Supervised | 2026",
+      "statusTag": "Academic research evaluation (not production metrics)",
+      "kpis": [
+        "Precision@5: 0.49 → 0.68 (+38.8% rel.)",
+        "Task Time: -78.4%",
+        "Thesis Grade: 2.1"
+      ],
+      "bullets": [
+        "Improved regulatory retrieval Precision@5 from 0.49 to 0.68 (+38.8% relative gain over a vector-only baseline) in thesis benchmarking by building a hybrid Neo4j knowledge-graph and vector-RAG pipeline using Python, FastAPI, GraphQL, LangGraph, and Azure OpenAI.",
+        "Reduced representative compliance decision-assistance task time by 78.4% in thesis usability evaluation by implementing automated document parsing, attribute extraction, and citation-grounded responses.",
+        "Resolved multi-hop regulatory queries beyond flat semantic search by modelling an explicit ontology capturing policy fragments, licensing constraints, exceptions, and precedence/override relationships."
+      ]
+    },
+    {
+      "id": "project-arc",
+      "code": "PRJ-02",
+      "featured": false,
+      "title": "Project Arc — AI Developer Tooling",
+      "meta": "Personal Research Prototype | 2026",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Prototyped LangGraph developer tooling that structures codebase context for coding agents instead of flat file retrieval.",
+        "Explored structured context-retrieval patterns to support repository navigation and code-understanding workflows."
+      ]
+    },
+    {
+      "id": "dac-pdlh-mqtt",
+      "code": "PRJ-03",
+      "featured": false,
+      "title": "DAC PDLH MQTT — Wind Farm Telemetry",
+      "meta": "Engineering Project | 2025–2026",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Contributed to an MQTT telemetry pipeline transmitting operational data from wind turbines, SCADA systems, and Elspec devices at wind farms to headquarters."
+      ]
+    },
+    {
+      "id": "wind-systems-scada",
+      "code": "PRJ-04",
+      "featured": false,
+      "title": "Siemens Turbine Interface Computer & WPPM SCADA",
+      "meta": "Engineering Projects | 2018–2021",
+      "statusTag": "",
+      "kpis": [],
+      "bullets": [
+        "Contributed software engineering to the Siemens Turbine Interface Computer (2019–2021) and the WPPM Wind Farm SCADA system (2018) across industrial wind-farm operations."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Web Engineering",
+      "institution": "Technische Universität Chemnitz, Germany",
+      "year": "2026",
+      "details": "Final grade: 2.2 (German scale); thesis grade: 2.1."
+    },
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "St. Aloysius Institute of Education, Mangalore, India",
+      "year": "2018",
+      "details": ""
+    },
+    {
+      "degree": "Bachelor of Commerce, Computer Applications",
+      "institution": "Kristu Jyoti College, India",
+      "year": "2015",
+      "details": ""
+    }
+  ],
+  "recognitionAndAdditional": [
+    "Co-Founder & Director, Ad Hoc Healthcare Supply and Services Private Limited, India — healthcare technology venture.",
+    "3× Siemens Gamesa Synergy of the Quarter: Infrastructure Tools (2019), Interface Computer (2020), Project KPI (2020).",
+    "Member, European Youth Parliament (EYP); Participant, European Youth Event (EYE), 2023."
+  ],
+  "languages": [
+    { "name": "English", "level": "Professional Working" },
+    { "name": "Malayalam", "level": "Native" }
+  ]
+}

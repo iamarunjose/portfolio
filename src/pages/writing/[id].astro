@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PROFILE } from '../../data/portfolio';
+import SITE_SECTIONS from '../../config/sections.json';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing');
@@ -26,6 +27,7 @@ const colorClasses = {
   title={`${post.data.title} — Technical Writing | Arun Jose`}
   description={post.data.summary}
   ogType="article"
+  noindex={!SITE_SECTIONS.writing}
 >
   <article class="bg-cream pattern-grid py-12 sm:py-16 border-b-[4px] border-ink">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

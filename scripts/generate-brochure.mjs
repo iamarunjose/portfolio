@@ -25,7 +25,9 @@ const sharedStyles = `
     --font-mono: 'Space Mono', 'Consolas', 'Courier New', monospace;
   }
   html, body {
-    background: var(--ink);
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-print-color-adjust: exact;
@@ -39,7 +41,7 @@ const sharedStyles = `
       linear-gradient(to right, rgba(23, 23, 23, 0.08) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(23, 23, 23, 0.08) 1px, transparent 1px);
     background-size: 36px 36px;
-    border: 8px solid var(--ink);
+    border: none;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -47,6 +49,10 @@ const sharedStyles = `
     justify-content: space-between;
     page-break-after: always;
     break-after: page;
+  }
+  .brochure-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
   .top-bar {
     background: var(--ink);
@@ -637,7 +643,7 @@ const page4Html = `
   </div>
 
   <div class="bottom-bar" style="background:var(--paper);">
-    <span>* NOTE: Verify exact roles and dates before final publication</span>
+    <span>ARUN JOSE // DENMARK • GERMANY • INDIA</span>
     <span>[BROCHURE PAGE 04 / 05] →</span>
   </div>
 </section>
@@ -713,7 +719,7 @@ const page5Html = `
           <div style="padding:10px 14px; background:#377AF5; color:#FFF; border:3px solid #171717; font-family:var(--font-mono); font-weight:700; font-size:13px;">#377AF5</div>
         </div>
         <div style="font-family:var(--font-mono); font-size:14px; font-weight:700;">
-          ASTRO 7 • TYPESCRIPT • TAILWIND • MDX
+          ASTRO 6 • TYPESCRIPT • TAILWIND • MDX
         </div>
       </div>
     </div>
@@ -730,12 +736,12 @@ const page5Html = `
             Platform Engineering • Observability • Knowledge Graphs • Applied AI Research
           </p>
         </div>
-        <div style="background:var(--paper); border:4px solid var(--ink); padding:18px 22px; box-shadow:6px 6px 0px var(--ink); font-family:var(--font-mono); font-size:14px; font-weight:700; min-width:300px;">
+        <div style="background:var(--paper); border:4px solid var(--ink); padding:16px 20px; box-shadow:6px 6px 0px var(--ink); font-family:var(--font-mono); font-size:14px; font-weight:700; min-width:330px;">
           <div style="margin-bottom:6px;"><span style="background:var(--yellow); padding:1px 6px; border:2px solid var(--ink); margin-right:6px;">LOC</span> DENMARK</div>
           <div style="margin-bottom:6px;"><span style="background:var(--teal); padding:1px 6px; border:2px solid var(--ink); margin-right:6px;">ORG</span> SIEMENS ENERGY</div>
           <div style="margin-bottom:6px;"><span style="background:var(--pink); padding:1px 6px; border:2px solid var(--ink); margin-right:6px;">EDU</span> MSc TU CHEMNITZ</div>
-          <div style="background:var(--yellow); border:2.5px solid var(--ink); padding:7px 10px; text-align:center; margin-top:10px; box-shadow:3px 3px 0px var(--ink);">
-            PORTFOLIO LINK IN POST ↓
+          <div style="background:var(--yellow); border:2.5px solid var(--ink); padding:7px 12px; text-align:center; margin-top:10px; box-shadow:3px 3px 0px var(--ink); font-size:13px; white-space:nowrap;">
+            iamarunjose.github.io/portfolio
           </div>
         </div>
       </div>
@@ -751,12 +757,15 @@ const page5Html = `
 
 const pages = [page1Html, page2Html, page3Html, page4Html, page5Html];
 
+const googleFontsLink = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />`;
+
 // Write combined 5-page HTML document
 const combinedHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Arun Jose — 5-Page LinkedIn Portfolio Brochure</title>
+  ${googleFontsLink}
   <style>${sharedStyles}</style>
 </head>
 <body>
@@ -777,7 +786,8 @@ pages.forEach((pageMarkup, idx) => {
 <head>
   <meta charset="UTF-8" />
   <title>Page ${num}</title>
-  <style>${sharedStyles} html, body { width: 1080px; height: 1350px; overflow: hidden; }</style>
+  ${googleFontsLink}
+  <style>${sharedStyles} html, body { width: 1080px; height: 1350px; overflow: hidden; margin: 0; padding: 0; }</style>
 </head>
 <body>
   ${pageMarkup}
@@ -794,6 +804,7 @@ pages.forEach((pageMarkup, idx) => {
     '--no-sandbox',
     '--disable-gpu',
     '--hide-scrollbars',
+    '--virtual-time-budget=3000',
     '--window-size=1080,1350',
     `--screenshot=${pngPath}`,
     fileUrl
@@ -811,7 +822,8 @@ execFileSync(chromePath, [
   '--headless=new',
   '--no-sandbox',
   '--disable-gpu',
-  '--print-to-pdf-no-header',
+  '--no-pdf-header-footer',
+  '--virtual-time-budget=3000',
   `--print-to-pdf=${pdfPath}`,
   combinedUrl
 ]);

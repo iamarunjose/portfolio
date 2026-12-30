@@ -9,6 +9,7 @@
  */
 
 import { playArcadeSfx } from '../lib/mascot-animation';
+import SITE_SECTIONS from '../config/sections.json';
 
 interface AchievementDef {
   id: string;
@@ -365,8 +366,8 @@ export function initArcadeExtras(): void {
         <div>• <span class="text-yellow">whois arun</span> — Profile, role &amp; education summary</div>
         <div>• <span class="text-yellow">skills</span> — Platform Engineering, Observability &amp; AI stack</div>
         <div>• <span class="text-yellow">siemens</span> — Career logbook at Siemens Energy, Gamesa &amp; AG</div>
-        <div>• <span class="text-yellow">thesis</span> — Hybrid Semantic Framework for Export Control Compliance</div>
-        <div>• <span class="text-yellow">media</span> — Podcast, Tech Talks &amp; YouTube Channel (/media)</div>
+        ${SITE_SECTIONS.research ? '<div>• <span class="text-yellow">thesis</span> — Hybrid Semantic Framework for Export Control Compliance</div>' : ''}
+        ${SITE_SECTIONS.media ? '<div>• <span class="text-yellow">media</span> — Podcast, Tech Talks &amp; YouTube Channel (/media)</div>' : ''}
         <div>• <span class="text-yellow">mascot party</span> — Trigger all 5 arcade mascots to celebrate!</div>
         <div>• <span class="text-yellow">play game</span> — Launch AJ-BOT: INFRA RUNNER 86 mini-game</div>
         <div>• <span class="text-yellow">sudo hire arun</span> — Open direct contact &amp; collaboration channels</div>
@@ -404,7 +405,7 @@ export function initArcadeExtras(): void {
         <div class="text-pink font-bold">ON AIR // BROADCAST_86 STUDIO:</div>
         <div>• <span class="text-yellow">YouTube (MTV-86)</span> — Deep-dives on Hybrid RAG, Knowledge Graphs &amp; Platform Observability</div>
         <div>• <span class="text-teal">Podcast (FM.86)</span> — Systems &amp; Signals FM (Spotify, Apple, YouTube)</div>
-        <div>• <span class="text-pink">Tech Talks</span> — Conference talks, lectures &amp; Speaker Kit at <a href="/media" class="underline text-yellow">/media</a></div>
+        <div>• <span class="text-pink">Tech Talks</span> — Conference talks, lectures &amp; Speaker Kit${SITE_SECTIONS.media ? ' at <a href="/media" class="underline text-yellow">/media</a>' : ''}</div>
       `;
     } else if (cmd.includes('mascot') || cmd.includes('party')) {
       response.innerHTML = `<div class="text-pink font-bold">🎉 MASCOT PARTY ACTIVATED! All 5 arcade mascots are celebrating!</div>`;

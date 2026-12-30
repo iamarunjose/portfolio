@@ -5,6 +5,7 @@
 // 3. Arcade "Achievement Unlocked!" Toast Notification System
 // 4. SYNTH.86 FM Procedural Chiptune Jukebox Deck
 // 5. Memphis Geometric Click Confetti Burst Layer
+import SITE_SECTIONS from '../config/sections.json';
 ---
 
 <!-- 1. Memphis Geometric Click Confetti Burst Layer -->
@@ -125,8 +126,12 @@
       <button type="button" data-term-cmd="whois arun" class="bg-teal px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">whois arun</button>
       <button type="button" data-term-cmd="skills" class="bg-paper px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">skills</button>
       <button type="button" data-term-cmd="siemens" class="bg-paper px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">siemens</button>
-      <button type="button" data-term-cmd="thesis" class="bg-paper px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">thesis</button>
-      <button type="button" data-term-cmd="media" class="bg-pink px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">podcast &amp; youtube</button>
+      {SITE_SECTIONS.research && (
+        <button type="button" data-term-cmd="thesis" class="bg-paper px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">thesis</button>
+      )}
+      {SITE_SECTIONS.media && (
+        <button type="button" data-term-cmd="media" class="bg-pink px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">podcast &amp; youtube</button>
+      )}
       <button type="button" data-term-cmd="mascot party" class="bg-yellow px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-pink">mascot party</button>
       <button type="button" data-term-cmd="play game" class="bg-teal px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-yellow">play game</button>
       <button type="button" data-term-cmd="sudo hire arun" class="bg-yellow px-2 py-0.5 border-2 border-ink font-bold cursor-pointer hover:bg-teal">sudo hire arun</button>

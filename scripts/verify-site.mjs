@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const distDir = path.resolve('dist');
+const siteSections = JSON.parse(
+  fs.readFileSync(path.resolve('src/config/sections.json'), 'utf-8')
+);
 
 const expectedPages = [
   'index.html',
@@ -21,7 +24,38 @@ const expectedPages = [
   'rss.xml',
   'sitemap-index.xml',
   'Arun_Jose_CV_Placeholder.txt',
-  'google537e747bd917cf5b.html'
+  'google537e747bd917cf5b.html',
+  'podcast-audio/01-main-intro-theme.wav',
+  'podcast-audio/02-outro-credits-groove.wav',
+  'podcast-audio/03-segment-transition-bumper.wav',
+  'podcast-audio/04-quick-stinger-pop.wav',
+  'podcast-audio/05-storytelling-bed-loop.wav',
+  'podcast-audio/06-deep-tech-focus-bed.wav',
+  'podcast-audio/07-eureka-aha-moment.wav',
+  'podcast-audio/08-plot-twist-mistake-cue.wav',
+  'podcast-audio/09-funny-awkward-memphis.wav',
+  'podcast-audio/10-coffee-chat-interview-bed.wav',
+  'podcast-audio/11-cold-open-hook-teaser.wav',
+  'podcast-audio/12-episode-hype-outro-anthem.wav',
+  'podcast-audio/13-synth-brass-chapter-slam.wav',
+  'podcast-audio/14-fast-rewind-whoosh-cut.wav',
+  'podcast-audio/15-driving-tech-narrative-bed.wav',
+  'podcast-audio/16-brixo-robotics-lab-bed.wav',
+  'podcast-audio/17-ai-agent-mission-bed.wav',
+  'podcast-audio/18-career-win-level-up-fanfare.wav',
+  'podcast-audio/19-breaking-news-alert-sting.wav',
+  'podcast-audio/20-cliffhanger-suspense-riser.wav',
+  'podcast-audio/21-inspiration-sunrise-anthem-bed.wav',
+  'podcast-audio/22-motivation-unstoppable-drive-bed.wav',
+  'podcast-audio/23-curiosity-mystery-discovery-bed.wav',
+  'podcast-audio/24-wonder-curiosity-spark-cue.wav',
+  'podcast-audio/25-honest-reflection-heart-bed.wav',
+  'podcast-audio/26-motivation-bold-challenge-cue.wav',
+  'podcast-audio/27-modern80s-inspiration-anthem.wav',
+  'podcast-audio/28-modern80s-inspiration-bed-loop.wav',
+  'podcast-audio/29-modern80s-motivation-anthem.wav',
+  'podcast-audio/30-modern80s-motivation-bed-loop.wav',
+  'podcast-audio/PRODUCTION_GUIDE.md'
 ];
 
 let failures = 0;
@@ -76,19 +110,16 @@ const requiredHomeSnippets = [
   'Building useful software, exploring intelligent systems, and connecting engineering with research.',
   'View My Work',
   'About Me',
-  'Hybrid Semantic Framework for Export Control Compliance',
-  'Infrastructure Monitoring &amp; Automation',
-  'Code Intelligence Lab',
+  ...(siteSections.projects ? ['Infrastructure Monitoring &amp; Automation', 'Code Intelligence Lab'] : []),
+  ...(siteSections.projects || siteSections.research ? ['Hybrid Semantic Framework for Export Control Compliance'] : []),
   'Siemens Energy',
   'Siemens Gamesa',
   'Siemens AG',
   'Technische Universität Chemnitz',
-  'MTV-86 // YOUTUBE VIDEO DECK',
-  'FM.86 // PODCAST CASSETTE DECK',
-  'VIP STAGE PASS // CONFERENCE &amp; LECTURE LOG',
+  ...(siteSections.media ? ['MTV-86 // YOUTUBE VIDEO DECK', 'FM.86 // PODCAST CASSETTE DECK', 'VIP STAGE PASS // CONFERENCE &amp; LECTURE LOG'] : []),
   'property="og:title"',
   'rel="canonical"',
-  'application/rss+xml'
+  ...(siteSections.writing ? ['application/rss+xml'] : [])
 ];
 
 for (const snippet of requiredHomeSnippets) {
@@ -134,10 +165,10 @@ const requiredAnimationMarkers = [
   { label: 'Animation 1 (Boot Ready Status)', marker: 'SYS.86 // SYSTEM READY' },
   { label: 'Animation 2 (Interactive Memphis Shapes)', marker: 'data-memphis-shape' },
   { label: 'Animation 3 (Scroll-Driven Headline Highlights)', marker: 'data-heading-highlight' },
-  { label: 'Animation 4 (Neo-Brutalist Project Cards)', marker: 'data-project-card' },
+  ...(siteSections.projects ? [{ label: 'Animation 4 (Neo-Brutalist Project Cards)', marker: 'data-project-card' }] : []),
   { label: 'Animation 5 (Career Logbook Spine)', marker: 'data-logbook-spine' },
   { label: 'Animation 5 (Career Logbook Hinged Entries)', marker: 'data-logbook-entry' },
-  { label: 'Animation 6 (Interactive Knowledge Graph SVG)', marker: 'data-kg-widget' },
+  ...(siteSections.research ? [{ label: 'Animation 6 (Interactive Knowledge Graph SVG)', marker: 'data-kg-widget' }] : []),
   { label: 'Animation 7 (Paper-Edge Section Transitions)', marker: 'data-paper-edge' }
 ];
 
@@ -147,6 +178,80 @@ for (const item of requiredAnimationMarkers) {
   } else {
     fail(`Missing ${item.label}: "${item.marker}"`);
   }
+}
+
+// 7. Verify FM.86 Podcast Soundboard on /media (all 30 tracks)
+const mediaHtml = fs.readFileSync(path.join(distDir, 'media/index.html'), 'utf-8');
+const audioFiles = expectedPages.filter((p) => p.startsWith('podcast-audio/') && p.endsWith('.wav'));
+const mediaPadCount = (mediaHtml.match(/<article[^>]*data-sound-pad/g) || []).length;
+const allAudioLinked = audioFiles.every((f) => mediaHtml.includes(`/${f}`));
+if (
+  mediaHtml.includes('id="podcast-soundboard"') &&
+  mediaHtml.includes('ALL TRACKS (30)') &&
+  mediaPadCount === 30 &&
+  allAudioLinked
+) {
+  pass('Verified FM.86 Podcast Soundboard (ALL TRACKS (30), 30 pads, all 30 audio tracks) on dist/media/index.html');
+} else {
+  fail(
+    `FM.86 Podcast Soundboard check failed on dist/media/index.html (pads=${mediaPadCount}, allAudioLinked=${allAudioLinked})`
+  );
+}
+
+// 8. Verify Hidden Section Flags (zero links on visible pages, sitemap exclusion, noindex on hidden routes)
+const hiddenKeys = Object.entries(siteSections)
+  .filter(([, visible]) => !visible)
+  .map(([key]) => key);
+const visiblePages = [
+  'index.html',
+  'experience/index.html',
+  'about/index.html',
+  'contact/index.html',
+  'cv/index.html',
+  '404.html'
+];
+for (const key of hiddenKeys) {
+  const linkRe = new RegExp(`href="/${key}(?:[/"#?]|$)`, 'i');
+  for (const page of visiblePages) {
+    const html = fs.readFileSync(path.join(distDir, page), 'utf-8');
+    if (!linkRe.test(html)) {
+      pass(`Hidden route /${key} is not linked from dist/${page}`);
+    } else {
+      fail(`Hidden route /${key} is still linked from dist/${page}`);
+    }
+  }
+  const hiddenRoutePages =
+    key === 'writing'
+      ? [
+          'writing/index.html',
+          'writing/engineering-reliable-infrastructure/index.html',
+          'writing/knowledge-graphs-for-code-intelligence/index.html',
+          'writing/retrieval-augmented-generation/index.html',
+          'writing/software-automation-and-developer-productivity/index.html'
+        ]
+      : [`${key}/index.html`];
+  for (const hp of hiddenRoutePages) {
+    const html = fs.readFileSync(path.join(distDir, hp), 'utf-8');
+    if (html.includes('<meta name="robots" content="noindex, nofollow"')) {
+      pass(`Hidden route dist/${hp} emits noindex, nofollow`);
+    } else {
+      fail(`Hidden route dist/${hp} missing noindex, nofollow`);
+    }
+  }
+}
+const sitemap0Path = path.join(distDir, 'sitemap-0.xml');
+if (fs.existsSync(sitemap0Path)) {
+  const sitemapXml = fs.readFileSync(sitemap0Path, 'utf-8');
+  for (const key of hiddenKeys) {
+    const locRe = new RegExp(`<loc>[^<]*/${key}(?:/|</loc>)`, 'i');
+    if (!locRe.test(sitemapXml)) {
+      pass(`Sitemap dist/sitemap-0.xml excludes hidden route /${key}`);
+    } else {
+      fail(`Sitemap dist/sitemap-0.xml unexpectedly includes hidden route /${key}`);
+    }
+  }
+} else {
+  fail('dist/sitemap-0.xml not found');
 }
 
 console.log('\n==============================================================');

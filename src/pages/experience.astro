@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PaperEdgeDivider from '../components/PaperEdgeDivider.astro';
 import { EXPERIENCE_TIMELINE, PROFILE } from '../data/portfolio';
+import SITE_SECTIONS from '../config/sections.json';
 
 const colorClasses = {
   yellow: 'bg-yellow text-ink',
@@ -168,9 +169,11 @@ const colorClasses = {
               <li>Hybrid RAG & Information Retrieval</li>
               <li>NLP & Regulatory Compliance AI</li>
             </ul>
-            <a href="/research" class="memphis-btn memphis-btn-yellow w-full text-xs py-2.5 mt-2">
-              View Thesis & Research →
-            </a>
+            {SITE_SECTIONS.research && (
+              <a href="/research" class="memphis-btn memphis-btn-yellow w-full text-xs py-2.5 mt-2">
+                View Thesis & Research →
+              </a>
+            )}
           </div>
         </div>
       </div>

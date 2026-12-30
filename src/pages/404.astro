@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SITE_SECTIONS from '../config/sections.json';
 ---
 
 <Layout
@@ -19,15 +20,23 @@ import Layout from '../layouts/Layout.astro';
           SYSTEM INTERRUPT: Requested address does not exist in memory bank.
         </p>
         <p class="font-sans text-base text-ink/85 max-w-lg mx-auto m-0">
-          Check the URL path or return to the main workstation index to explore projects, experience, research, and writing.
+          {SITE_SECTIONS.projects || SITE_SECTIONS.research || SITE_SECTIONS.writing
+            ? 'Check the URL path or return to the main workstation index to explore projects, experience, research, and writing.'
+            : 'Check the URL path or return to the main workstation index to explore experience, bio, contact details, and CV.'}
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a href="/" class="memphis-btn memphis-btn-yellow text-sm">
             ← Return to Homepage
           </a>
-          <a href="/projects" class="memphis-btn memphis-btn-teal text-sm">
-            View Projects →
-          </a>
+          {SITE_SECTIONS.projects ? (
+            <a href="/projects" class="memphis-btn memphis-btn-teal text-sm">
+              View Projects →
+            </a>
+          ) : (
+            <a href="/experience" class="memphis-btn memphis-btn-teal text-sm">
+              View Experience →
+            </a>
+          )}
         </div>
       </div>
     </div>

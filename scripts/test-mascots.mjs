@@ -3,6 +3,9 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const distDir = path.resolve('dist');
+const siteSections = JSON.parse(
+  fs.readFileSync(path.resolve('src/config/sections.json'), 'utf-8')
+);
 const srcMascotLib = path.resolve('src/lib/mascot-animation.ts');
 const srcMascotController = path.resolve('src/lib/mascot-controller.ts');
 const srcMascotCss = path.resolve('src/styles/mascot-animations.css');
@@ -51,18 +54,24 @@ test('1.1 Renders all 5 original arcade mascots on Homepage in their designated 
   assert.ok(indexHtml.includes('id="hero-ajbot"'), 'Missing AJ-BOT in hero workstation');
   assert.ok(indexHtml.includes('id="footer-ajbot"'), 'Missing decorative AJ-BOT in footer');
   assert.ok(indexHtml.includes('id="hero-byte"'), 'Missing BYTE in hero workstation');
-  assert.ok(
-    indexHtml.includes('id="spark-home-infrastructure-monitoring-automation"'),
-    'Missing SPARK on Infrastructure Monitoring & Automation project card'
-  );
-  assert.ok(
-    indexHtml.includes('id="home-kg-viz-node-mascot"'),
-    'Missing NODE in Research & Knowledge Graph section'
-  );
-  assert.ok(
-    indexHtml.includes('id="home-pixel-mascot"'),
-    'Missing PIXEL in Technical Writing section'
-  );
+  if (siteSections.projects) {
+    assert.ok(
+      indexHtml.includes('id="spark-home-infrastructure-monitoring-automation"'),
+      'Missing SPARK on Infrastructure Monitoring & Automation project card'
+    );
+  }
+  if (siteSections.research) {
+    assert.ok(
+      indexHtml.includes('id="home-kg-viz-node-mascot"'),
+      'Missing NODE in Research & Knowledge Graph section'
+    );
+  }
+  if (siteSections.writing) {
+    assert.ok(
+      indexHtml.includes('id="home-pixel-mascot"'),
+      'Missing PIXEL in Technical Writing section'
+    );
+  }
 });
 
 test('1.2 Renders SPARK on /projects, NODE on /research, and PIXEL on /writing', () => {

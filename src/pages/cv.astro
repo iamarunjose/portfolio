@@ -1,163 +1,369 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import {
-  PROFILE,
-  EXPERIENCE_TIMELINE,
-  FEATURED_PROJECTS,
-  RESEARCH_TOPICS
-} from '../data/portfolio';
+import { RESUME, type ResumeAccent } from '../data/resume';
+
+function getHeaderBadgeClass(accent: ResumeAccent): string {
+  switch (accent) {
+    case 'pink':
+      return 'bg-pink text-ink';
+    case 'teal':
+      return 'bg-teal text-ink';
+    case 'yellow':
+      return 'bg-yellow text-ink';
+    case 'ink':
+      return 'bg-ink text-yellow';
+    case 'cream':
+    default:
+      return 'bg-cream text-ink';
+  }
+}
+
+function getPeriodBadgeClass(accent: ResumeAccent): string {
+  switch (accent) {
+    case 'pink':
+      return 'bg-pink text-ink';
+    case 'teal':
+      return 'bg-teal text-ink';
+    case 'yellow':
+      return 'bg-yellow text-ink';
+    case 'ink':
+    default:
+      return 'bg-ink text-yellow';
+  }
+}
+
+function getBorderLeftClass(accent: ResumeAccent): string {
+  switch (accent) {
+    case 'yellow':
+      return 'border-l-yellow';
+    case 'teal':
+      return 'border-l-teal';
+    case 'pink':
+      return 'border-l-pink';
+    case 'ink':
+    default:
+      return 'border-l-ink';
+  }
+}
+
+const featuredProjects = RESUME.selectedProjects.filter((p) => p.featured);
+const compactProjects = RESUME.selectedProjects.filter((p) => !p.featured);
 ---
 
 <Layout
-  title="Curriculum Vitae — Arun Jose | Software Engineer"
-  description="Printable and downloadable Curriculum Vitae for Arun Jose, Software Engineer at Siemens Energy, Denmark (MSc Web Engineering, TU Chemnitz)."
+  title="Curriculum Vitae — Arun Jose | Senior Software, Platform & AI Engineer"
+  description="Two-page 1980s Memphis Curriculum Vitae for Arun Jose — Senior Software, Platform & AI Engineer specialising in Kubernetes, Distributed Systems, Agentic AI, RAG, and Knowledge Engineering."
 >
-  <section class="bg-cream py-12 sm:py-16 border-b-[4px] border-ink">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="bg-cream pattern-grid py-10 sm:py-14 border-b-[4px] border-ink cv-outer-section w-full overflow-x-hidden">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 min-w-0">
       <!-- Action Toolbar (Hidden when printing) -->
-      <div class="no-print mb-8 memphis-card bg-yellow p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="font-mono text-xs sm:text-sm font-bold text-ink">
-          <span class="bg-ink text-yellow px-2 py-0.5 mr-2">CV.SHEET</span>
-          Print-ready Curriculum Vitae (Placeholder contact URLs — verify exact roles and dates before publication).
+      <div class="no-print bg-yellow border-[3px] border-ink shadow-[6px_6px_0px_#171717] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 min-w-0">
+        <div class="font-mono text-xs sm:text-sm font-bold text-ink flex flex-wrap items-center gap-2 min-w-0">
+          <span class="bg-ink text-yellow px-2.5 py-0.5 border-2 border-ink shrink-0">CV.2026</span>
+          <span class="min-w-0">1980s Memphis Color Resume Sheet &amp; Downloadable A4 PDF</span>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-2.5 sm:gap-3">
+          <a
+            href="/Arun_Jose_Resume_Memphis.pdf"
+            download="Arun_Jose_Resume_Memphis.pdf"
+            class="memphis-btn memphis-btn-pink text-xs py-2 px-3.5 sm:px-4"
+          >
+            Download Color PDF ↓
+          </a>
           <button
             id="print-cv-btn"
             type="button"
-            class="memphis-btn memphis-btn-pink text-xs py-2 px-4"
+            class="memphis-btn memphis-btn-teal text-xs py-2 px-3.5 sm:px-4"
           >
-            Print / Save as PDF ⎙
+            Print Color Sheet ⎙
           </button>
           <a
             href="/Arun_Jose_CV_Placeholder.txt"
-            download="Arun_Jose_CV_Placeholder.txt"
-            class="memphis-btn memphis-btn-cream text-xs py-2 px-4"
+            download="Arun_Jose_CV.txt"
+            class="memphis-btn memphis-btn-cream text-xs py-2 px-3.5 sm:px-4"
           >
-            Download .TXT Dossier ↓
+            Download .TXT ↓
           </a>
         </div>
       </div>
 
-      <!-- Printable CV Document Sheet -->
-      <div class="memphis-card bg-paper p-6 sm:p-10 lg:p-12 border-[4px] border-ink shadow-[10px_10px_0px_#171717] space-y-8">
-        <!-- CV Header -->
-        <header class="border-b-[4px] border-ink pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span class="font-mono text-xs font-bold uppercase bg-teal px-2.5 py-1 border-2 border-ink">
-              CURRICULUM VITAE // DOSSIER
+      <!-- Color Resume Sheet -->
+      <article class="cv-print-sheet memphis-card bg-paper border-[4px] border-ink shadow-[10px_10px_0px_#171717] overflow-hidden w-full min-w-0">
+        <!-- Colorful Memphis Header Band -->
+        <header class="bg-yellow border-b-[4px] border-ink p-4 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 min-w-0">
+          <div class="space-y-3 min-w-0">
+            <span class="memphis-label bg-pink -rotate-1 max-w-full whitespace-normal leading-snug">
+              CURRICULUM VITAE // SYSTEMS &amp; AI
             </span>
-            <h1 class="font-display text-4xl sm:text-5xl uppercase text-ink mt-3 mb-1">
-              {PROFILE.name}
+            <h1 class="cv-hero-name text-3xl sm:text-5xl text-ink m-0 break-words">
+              {RESUME.name}
             </h1>
-            <p class="font-mono text-sm sm:text-base font-bold text-blue m-0">
-              {PROFILE.role} — {PROFILE.currentOrg} ({PROFILE.location})
+            <p class="font-mono text-xs sm:text-base font-bold text-ink bg-paper inline-block max-w-full px-3 py-1.5 border-2 border-ink shadow-[3px_3px_0px_#171717] m-0 break-words">
+              {RESUME.headline}
             </p>
           </div>
 
-          <div class="font-mono text-xs space-y-1 text-ink/90 bg-cream p-3.5 border-2 border-ink">
-            <div><strong>LOCATION:</strong> {PROFILE.location}</div>
-            <div><strong>EMAIL:</strong> {PROFILE.contact.emailPlaceholder}</div>
-            <div><strong>GITHUB:</strong> {PROFILE.contact.githubHandle}</div>
-            <div><strong>LINKEDIN:</strong> {PROFILE.contact.linkedinHandle}</div>
+          <div class="bg-paper border-[3px] border-ink shadow-[5px_5px_0px_#171717] p-3.5 sm:p-4 font-mono text-xs space-y-1.5 text-ink w-full md:w-auto md:shrink-0 min-w-0">
+            <div><strong>LOCATION:</strong> {RESUME.location}</div>
+            <div class="break-all">
+              <strong>EMAIL:</strong>{' '}
+              <a
+                href={`mailto:${RESUME.email}`}
+                class="underline decoration-2 decoration-ink underline-offset-2 font-bold text-ink hover:bg-yellow px-1"
+              >
+                {RESUME.email}
+              </a>
+            </div>
+            <div class="break-all">
+              <strong>LINKEDIN:</strong>{' '}
+              <a
+                href={RESUME.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-2 decoration-ink underline-offset-2 font-bold text-ink hover:bg-yellow px-1"
+              >
+                {RESUME.linkedinLabel} ↗
+              </a>
+            </div>
           </div>
         </header>
 
-        <!-- Executive Summary -->
-        <section>
-          <h2 class="font-display text-lg uppercase text-ink border-b-2 border-ink pb-1.5 mb-3">
-            01 // Profile Summary
-          </h2>
-          <p class="font-sans text-sm sm:text-base text-ink/90 leading-relaxed m-0">
-            {PROFILE.heroTagline} {PROFILE.shortBio}
-          </p>
-        </section>
+        <div class="p-4 sm:p-8 lg:p-10 space-y-7 sm:space-y-9 min-w-0">
+          <!-- 01 // Professional Profile -->
+          <section class="cv-block space-y-3">
+            <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+              <span class="font-mono text-xs font-bold uppercase bg-teal text-ink px-2.5 py-0.5 border-2 border-ink">01</span>
+              <h2 class="font-display text-lg sm:text-xl uppercase text-ink m-0">
+                Professional Profile
+              </h2>
+            </div>
+            <div class="bg-cream border-[3px] border-ink border-l-[10px] border-l-teal p-5 shadow-[4px_4px_0px_#171717]">
+              <p class="font-sans text-sm sm:text-base text-ink leading-relaxed font-medium m-0">
+                {RESUME.profileSummary}
+              </p>
+            </div>
+          </section>
 
-        <!-- Experience -->
-        <section>
-          <div class="flex flex-wrap items-center justify-between border-b-2 border-ink pb-1.5 mb-4 gap-2">
-            <h2 class="font-display text-lg uppercase text-ink m-0">
-              02 // Professional Experience
-            </h2>
-            <span class="font-mono text-[11px] font-bold bg-yellow px-2 py-0.5 border border-ink">
-              Note: Verify exact roles and dates before publication
-            </span>
-          </div>
+          <!-- 02 // Core Technical Skills -->
+          <section class="space-y-4">
+            <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+              <span class="font-mono text-xs font-bold uppercase bg-pink text-ink px-2.5 py-0.5 border-2 border-ink">02</span>
+              <h2 class="font-display text-lg sm:text-xl uppercase text-ink m-0">
+                Core Technical Skills
+              </h2>
+            </div>
 
-          <div class="space-y-5">
-            {EXPERIENCE_TIMELINE.map((exp) => (
-              <div class="border-l-[4px] border-ink pl-4">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="font-display text-base uppercase text-ink m-0">
-                    {exp.role} — {exp.company}
-                  </h3>
-                  <span class="font-mono text-xs font-bold text-ink">
-                    {exp.location} | {exp.period}
-                  </span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
+              {RESUME.skillGroups.map((group) => (
+                <div class="cv-block bg-cream border-[3px] border-ink shadow-[4px_4px_0px_#171717] flex flex-col min-w-0">
+                  <div class={`border-b-[3px] border-ink px-4 py-2 font-mono text-xs font-bold uppercase ${getHeaderBadgeClass(group.accent)}`}>
+                    {group.title}
+                  </div>
+                  <div class="p-3.5 sm:p-4 flex flex-wrap gap-1.5 min-w-0">
+                    {group.skills.map((skill) => (
+                      <span class="memphis-tag max-w-full whitespace-normal break-words">{skill}</span>
+                    ))}
+                  </div>
                 </div>
-                <ul class="mt-2 space-y-1 font-sans text-sm text-ink/90 pl-4 m-0 list-square">
-                  {exp.highlights.map((h) => (
-                    <li>{h}</li>
+              ))}
+            </div>
+          </section>
+
+          <!-- 03 // Professional Experience -->
+          <section class="space-y-4">
+            <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+              <span class="font-mono text-xs font-bold uppercase bg-yellow text-ink px-2.5 py-0.5 border-2 border-ink">03</span>
+              <h2 class="font-display text-lg sm:text-xl uppercase text-ink m-0">
+                Professional Experience
+              </h2>
+            </div>
+
+            <div class="space-y-4">
+              {RESUME.experience.map((exp) => (
+                <div class={`cv-block bg-cream border-[3px] border-ink border-l-[10px] ${getBorderLeftClass(exp.accent)} p-4 sm:p-5 shadow-[4px_4px_0px_#171717]`}>
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b-2 border-ink/20">
+                    <div>
+                      <h3 class="font-display text-base sm:text-lg uppercase text-ink m-0 leading-snug">
+                        {exp.role}
+                      </h3>
+                      <div class="font-mono text-xs sm:text-sm font-bold text-ink mt-0.5">
+                        {exp.company}
+                      </div>
+                    </div>
+                    <span class={`font-mono text-xs font-bold px-2.5 py-1 border-2 border-ink ${getPeriodBadgeClass(exp.accent)}`}>
+                      {exp.location} | {exp.period}
+                    </span>
+                  </div>
+                  <ul class="mt-3 space-y-1.5 font-sans text-xs sm:text-sm text-ink pl-5 m-0 list-square leading-relaxed">
+                    {exp.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 04 // Selected Projects -->
+          <section class="space-y-4">
+            <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+              <span class="font-mono text-xs font-bold uppercase bg-ink text-yellow px-2.5 py-0.5 border-2 border-ink">04</span>
+              <h2 class="font-display text-lg sm:text-xl uppercase text-ink m-0">
+                Selected Projects
+              </h2>
+            </div>
+
+            <div class="space-y-4">
+              {featuredProjects.map((proj) => (
+                <div class="cv-block bg-paper border-[3px] border-ink shadow-[5px_5px_0px_#171717] overflow-hidden">
+                  <div class={`memphis-window-bar ${getHeaderBadgeClass(proj.accent)}`}>
+                    <div class="memphis-window-dots" aria-hidden="true">
+                      <span class="memphis-window-dot bg-paper"></span>
+                      <span class="memphis-window-dot bg-teal"></span>
+                      <span class="font-mono text-xs font-bold uppercase ml-1">{proj.code}</span>
+                    </div>
+                    <span class="font-mono text-[11px] font-bold bg-paper text-ink px-2 py-0.5 border border-ink">
+                      {proj.meta}
+                    </span>
+                  </div>
+
+                  <div class="p-4 sm:p-5 space-y-3 bg-cream">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h3 class="font-display text-base sm:text-lg uppercase text-ink m-0">
+                        {proj.title}
+                      </h3>
+                      {proj.statusTag && (
+                        <span class="font-mono text-[11px] font-bold bg-paper text-ink px-2.5 py-0.5 border-2 border-ink max-w-full break-words">
+                          {proj.statusTag}
+                        </span>
+                      )}
+                    </div>
+
+                    {proj.kpis.length > 0 && (
+                      <div class="flex flex-wrap gap-2">
+                        {proj.kpis.map((kpi, idx) => (
+                          <span class={`font-mono text-xs font-bold px-3 py-1 border-2 border-ink shadow-[2px_2px_0px_#171717] ${idx === 0 ? 'bg-teal text-ink' : idx === 1 ? 'bg-yellow text-ink' : 'bg-paper text-ink'}`}>
+                            {kpi}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <ul class="space-y-1.5 font-sans text-xs sm:text-sm text-ink pl-5 m-0 list-square leading-relaxed">
+                      {proj.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
+                {compactProjects.map((proj, idx) => (
+                  <div class={`cv-block bg-paper border-[3px] border-ink shadow-[4px_4px_0px_#171717] overflow-hidden flex flex-col min-w-0 ${compactProjects.length % 2 === 1 && idx === compactProjects.length - 1 ? 'md:col-span-2' : ''}`}>
+                    <div class={`memphis-window-bar ${getHeaderBadgeClass(proj.accent)}`}>
+                      <div class="memphis-window-dots" aria-hidden="true">
+                        <span class="memphis-window-dot bg-paper"></span>
+                        <span class="memphis-window-dot bg-teal"></span>
+                        <span class="font-mono text-xs font-bold uppercase ml-1">{proj.code}</span>
+                      </div>
+                      <span class="font-mono text-[11px] font-bold bg-paper text-ink px-2 py-0.5 border border-ink">
+                        {proj.meta}
+                      </span>
+                    </div>
+
+                    <div class="p-4 space-y-2.5 bg-cream flex-1">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display text-sm sm:text-base uppercase text-ink m-0 leading-snug">
+                          {proj.title}
+                        </h3>
+                        {proj.statusTag && (
+                          <span class="font-mono text-[10px] font-bold bg-paper text-ink px-2 py-0.5 border-2 border-ink max-w-full break-words">
+                            {proj.statusTag}
+                          </span>
+                        )}
+                      </div>
+
+                      <ul class="space-y-1.5 font-sans text-xs sm:text-sm text-ink pl-5 m-0 list-square leading-relaxed">
+                        {proj.bullets.map((bullet) => (
+                          <li>{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 // Education & 06 // Additional Experience, Recognition & Languages -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Education -->
+            <section class="cv-block space-y-3">
+              <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+                <span class="font-mono text-xs font-bold uppercase bg-teal text-ink px-2.5 py-0.5 border-2 border-ink">05</span>
+                <h2 class="font-display text-lg uppercase text-ink m-0">
+                  Education
+                </h2>
+              </div>
+
+              <div class="space-y-3">
+                {RESUME.education.map((edu) => (
+                  <div class={`bg-cream border-[3px] border-ink border-l-[8px] ${getBorderLeftClass(edu.accent)} p-3.5 shadow-[3px_3px_0px_#171717]`}>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="font-display text-sm uppercase text-ink m-0">
+                        {edu.degree}
+                      </h3>
+                      <span class="font-mono text-xs font-bold bg-paper text-ink px-2 py-0.5 border border-ink">
+                        {edu.year}
+                      </span>
+                    </div>
+                    <p class="font-mono text-xs font-bold text-ink mt-1 mb-0">
+                      {edu.institution}
+                    </p>
+                    {edu.details && (
+                      <p class="font-sans text-xs font-semibold text-ink mt-1 mb-0">
+                        {edu.details}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <!-- Additional Experience, Recognition & Languages -->
+            <section class="cv-block space-y-3">
+              <div class="flex items-center gap-2 border-b-[3px] border-ink pb-2">
+                <span class="font-mono text-xs font-bold uppercase bg-pink text-ink px-2.5 py-0.5 border-2 border-ink">06</span>
+                <h2 class="font-display text-lg uppercase text-ink m-0">
+                  Recognition, Leadership &amp; Languages
+                </h2>
+              </div>
+
+              <div class="bg-cream border-[3px] border-ink p-4 shadow-[4px_4px_0px_#171717] space-y-4">
+                <ul class="space-y-2 font-sans text-xs sm:text-sm text-ink pl-4 m-0 list-square leading-relaxed">
+                  {RESUME.recognitionAndAdditional.map((item) => (
+                    <li>{item}</li>
                   ))}
                 </ul>
+
+                <div class="pt-3 border-t-2 border-ink/20">
+                  <div class="font-mono text-[11px] font-bold uppercase text-ink mb-2">
+                    LANGUAGES
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    {RESUME.languages.map((lang) => (
+                      <span class={`font-mono text-xs font-bold px-2.5 py-1 border-2 border-ink shadow-[2px_2px_0px_#171717] ${getHeaderBadgeClass(lang.accent)}`}>
+                        {lang.name}: {lang.level}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            ))}
+            </section>
           </div>
-        </section>
-
-        <!-- Education -->
-        <section>
-          <h2 class="font-display text-lg uppercase text-ink border-b-2 border-ink pb-1.5 mb-3">
-            03 // Education
-          </h2>
-          <div class="border-l-[4px] border-ink pl-4">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="font-display text-base uppercase text-ink m-0">
-                {PROFILE.education.degree}
-              </h3>
-              <span class="font-mono text-xs font-bold text-ink">
-                {PROFILE.education.institution}, {PROFILE.education.location}
-              </span>
-            </div>
-            <p class="font-sans text-sm text-ink/90 mt-1 mb-0">
-              Master's Research: <em>Hybrid Semantic Framework for Export Control Compliance</em> (Hybrid RAG, Knowledge Graphs, NLP & Semantic Reasoning).
-            </p>
-          </div>
-        </section>
-
-        <!-- Selected Projects & Research -->
-        <section>
-          <h2 class="font-display text-lg uppercase text-ink border-b-2 border-ink pb-1.5 mb-3">
-            04 // Selected Projects & Research
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {FEATURED_PROJECTS.map((proj) => (
-              <div class="bg-cream border-2 border-ink p-3.5">
-                <span class="font-mono text-[10px] font-bold uppercase text-blue">
-                  {proj.category}
-                </span>
-                <h3 class="font-display text-sm uppercase text-ink mt-1 mb-1.5">
-                  {proj.title}
-                </h3>
-                <p class="font-sans text-xs text-ink/90 m-0 leading-relaxed">
-                  {proj.summary}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- Core Competencies -->
-        <section>
-          <h2 class="font-display text-lg uppercase text-ink border-b-2 border-ink pb-1.5 mb-3">
-            05 // Core Areas of Interest
-          </h2>
-          <div class="flex flex-wrap gap-2">
-            {PROFILE.interests.map((interest) => (
-              <span class="memphis-tag">{interest}</span>
-            ))}
-          </div>
-        </section>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
 </Layout>
@@ -171,4 +377,3 @@ import {
   setupPrintButton();
   document.addEventListener('astro:after-swap', setupPrintButton);
 </script>
-

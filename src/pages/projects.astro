@@ -4,11 +4,13 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PaperEdgeDivider from '../components/PaperEdgeDivider.astro';
 import { FEATURED_PROJECTS, PROFILE } from '../data/portfolio';
+import SITE_SECTIONS from '../config/sections.json';
 ---
 
 <Layout
   title="Projects & Case Studies — Arun Jose"
   description="Featured engineering and research projects by Arun Jose: Hybrid Semantic Framework for Export Control Compliance, Infrastructure Monitoring & Automation, and Code Intelligence Lab."
+  noindex={!SITE_SECTIONS.projects}
 >
   <!-- Page Header Band -->
   <section class="bg-teal border-b-[4px] border-ink py-14 sm:py-18 pattern-grid">

@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import KnowledgeGraphViz from '../components/KnowledgeGraphViz.astro';
 import PaperEdgeDivider from '../components/PaperEdgeDivider.astro';
 import { RESEARCH_TOPICS, PROFILE } from '../data/portfolio';
+import SITE_SECTIONS from '../config/sections.json';
 
 const colorClasses = {
   yellow: 'bg-yellow text-ink',
@@ -16,6 +17,7 @@ const colorClasses = {
 <Layout
   title="Research & Knowledge Systems — Arun Jose"
   description="Applied AI research by Arun Jose: Master's thesis on Hybrid Semantic Framework for Export Control Compliance, Hybrid RAG, Knowledge Graphs, NLP, and Verifiable AI."
+  noindex={!SITE_SECTIONS.research}
 >
   <!-- Page Header Band -->
   <section class="bg-yellow border-b-[4px] border-ink py-14 sm:py-18 pattern-grid">

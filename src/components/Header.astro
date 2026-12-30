@@ -1,18 +1,23 @@
 ---
 import ArcadeMode from './mascots/ArcadeMode.astro';
+import SITE_SECTIONS from '../config/sections.json';
+
+type SectionKey = keyof typeof SITE_SECTIONS;
 
 const pathname = Astro.url.pathname;
 
-const navItems = [
+const navItems: Array<{ label: string; href: string; color: string; sectionKey?: SectionKey }> = [
   { label: 'Home', href: '/', color: 'bg-yellow' },
-  { label: 'Projects', href: '/projects', color: 'bg-teal' },
+  { label: 'Projects', href: '/projects', color: 'bg-teal', sectionKey: 'projects' },
   { label: 'Experience', href: '/experience', color: 'bg-pink' },
-  { label: 'Research', href: '/research', color: 'bg-yellow' },
-  { label: 'Writing', href: '/writing', color: 'bg-teal' },
-  { label: 'Media', href: '/media', color: 'bg-pink' },
+  { label: 'Research', href: '/research', color: 'bg-yellow', sectionKey: 'research' },
+  { label: 'Writing', href: '/writing', color: 'bg-teal', sectionKey: 'writing' },
+  { label: 'Media', href: '/media', color: 'bg-pink', sectionKey: 'media' },
   { label: 'About', href: '/about', color: 'bg-yellow' },
   { label: 'Contact', href: '/contact', color: 'bg-teal' }
 ];
+
+const visibleNavItems = navItems.filter((item) => !item.sectionKey || SITE_SECTIONS[item.sectionKey]);
 
 function isActive(href: string, currentPath: string): boolean {
   if (href === '/') return currentPath === '/';
@@ -80,7 +85,7 @@ function isActive(href: string, currentPath: string): boolean {
 
     <!-- Desktop Compact Vintage Pill Navigation -->
     <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-1.5 bg-paper p-1.5 border-[3px] border-ink shadow-[4px_4px_0px_#171717]">
-      {navItems.map((item) => {
+      {visibleNavItems.map((item) => {
         const active = isActive(item.href, pathname);
         return (
           <a
@@ -131,7 +136,7 @@ function isActive(href: string, currentPath: string): boolean {
     class="hidden lg:hidden border-t-[3px] border-ink bg-cream px-4 py-4 pattern-grid"
   >
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-7xl mx-auto">
-      {navItems.map((item) => {
+      {visibleNavItems.map((item) => {
         const active = isActive(item.href, pathname);
         return (
           <a

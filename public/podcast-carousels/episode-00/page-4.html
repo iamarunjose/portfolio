@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EP.00 // Systems & Signals FM — 1:1 LinkedIn Carousel — Page 4</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+  @page {
+    size: 1080px 1350px;
+    margin: 0;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  :root {
+    --bg: #FFF7E8;
+    --paper: #FFFDF9;
+    --yellow: #FFDE43;
+    --pink: #FF5793;
+    --teal: #38D8C4;
+    --blue: #377AF5;
+    --ink: #171717;
+    --font-display: 'Archivo Black', 'Arial Black', 'Impact', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'Space Mono', 'Consolas', 'Courier New', monospace;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    background-size: 36px 36px;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .theme-cream {
+    background-color: #FFF7E8;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 23, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.08) 1px, transparent 1px);
+  }
+  .theme-teal {
+    background-color: #38D8C4;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 23, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.09) 1px, transparent 1px);
+  }
+  .theme-yellow {
+    background-color: #FFDE43;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 23, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.08) 1px, transparent 1px);
+  }
+  .theme-pink {
+    background-color: #FF5793;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 23, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.09) 1px, transparent 1px);
+  }
+  .top-bar {
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--ink);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+  }
+  .top-bar-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-bar-badge {
+    padding: 4px 14px;
+    border: 2.5px solid var(--bg);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .bottom-bar {
+    background: var(--yellow);
+    color: var(--ink);
+    border-top: 4px solid var(--ink);
+    padding: 15px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+  }
+  .bottom-paper { background: var(--paper); color: var(--ink); }
+  .bottom-teal { background: var(--teal); color: var(--ink); }
+  .bottom-yellow { background: var(--yellow); color: var(--ink); }
+
+  .page-content {
+    flex: 1;
+    padding: 34px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .memphis-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 7px 16px;
+    border: 3.5px solid var(--ink);
+    box-shadow: 5px 5px 0px var(--ink);
+    color: var(--ink);
+    width: fit-content;
+  }
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+  }
+  .title-cream, .title-teal {
+    color: var(--ink);
+    text-shadow:
+      4px 4px 0px var(--yellow),
+      8px 8px 0px var(--pink);
+  }
+  .title-yellow {
+    color: var(--ink);
+    text-shadow:
+      4px 4px 0px var(--paper),
+      8px 8px 0px var(--pink);
+  }
+  .title-pink {
+    color: var(--paper);
+    -webkit-text-stroke: 3px var(--ink);
+    text-shadow:
+      5px 5px 0px var(--yellow),
+      9px 9px 0px var(--ink);
+  }
+  .title-banner-pill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 18px;
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    line-height: 1.05;
+    text-shadow: none;
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+  }
+  .card {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0px var(--ink);
+    position: relative;
+  }
+  .os-window {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0px var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 18px;
+    border-bottom: 4px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    border: 2.5px solid var(--ink);
+    display: inline-block;
+  }
+  .window-tag {
+    padding: 2px 10px;
+    border: 2.5px solid var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border: 2.5px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+  }
+  .bg-yellow { background-color: var(--yellow); color: var(--ink); }
+  .bg-pink { background-color: var(--pink); color: var(--ink); }
+  .bg-teal { background-color: var(--teal); color: var(--ink); }
+  .bg-blue { background-color: var(--blue); color: #FFFFFF; }
+  .bg-paper { background-color: var(--paper); color: var(--ink); }
+  .bg-cream { background-color: var(--bg); color: var(--ink); }
+  .bg-ink { background-color: var(--ink); color: var(--bg); }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .kpi-card {
+    background: var(--ink);
+    color: var(--bg);
+    border: 3.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--pink);
+    padding: 14px 18px;
+  }
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1.05;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .timeline-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .timeline-card {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0px var(--ink);
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .insight-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .insight-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .insight-card {
+    background: var(--paper);
+    border: 3.5px solid var(--ink);
+    box-shadow: 6px 6px 0px var(--ink);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quote-card {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0px var(--ink);
+    padding: 18px 24px;
+  }
+  .cta-panel {
+    background: var(--yellow);
+    border: 4.5px solid var(--ink);
+    box-shadow: 9px 9px 0px var(--ink);
+    padding: 22px 26px;
+  }
+  .corner-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+
+    @page {
+      size: 1080px 1080px;
+      margin: 0;
+    }
+    html, body {
+      width: 1080px;
+      margin: 0;
+      padding: 0;
+    }
+    .slide {
+      width: 1080px;
+      height: 1080px;
+    }
+  
+
+  .sq-frame {
+    flex: 1;
+    padding: 54px 68px 54px 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+    height: 100%;
+  }
+  .sq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .sq-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border: 3px solid var(--ink);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .sq-page-pill {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    color: var(--ink);
+  }
+  .sq-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding-top: 6px;
+  }
+  .sq-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sq-seg {
+    width: 34px;
+    height: 12px;
+    border: 2.5px solid var(--ink);
+    background: rgba(255, 253, 249, 0.72);
+  }
+  .sq-seg.active {
+    background: var(--ink);
+    box-shadow: 2px 2px 0px var(--yellow);
+  }
+  .sq-seg.done {
+    background: var(--yellow);
+  }
+  .sq-swipe-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  /* Keep corner decos subtle in outer safe zone so they never clash with header/footer */
+  .corner-deco:nth-of-type(1) {
+    top: 12px !important;
+    right: 16px !important;
+    width: 68px !important;
+    height: 68px !important;
+    opacity: 0.25 !important;
+  }
+  .corner-deco:nth-of-type(2) {
+    bottom: 10px !important;
+    right: 22px !important;
+    width: 84px !important;
+    height: 26px !important;
+    opacity: 0.55 !important;
+  }
+  .sq-middle {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  .sq-title-pink {
+    color: var(--paper);
+    -webkit-text-stroke: 2.5px var(--ink);
+    text-shadow: 4px 4px 0px var(--yellow), 8px 8px 0px var(--ink);
+  }
+
+html, body { width: 1080px; height: 1080px; overflow: hidden; }</style>
+</head>
+<body>
+  
+  <section class="slide theme-cream">
+    
+    <!-- Subtle Top-Right Halftone Dot Matrix (Corner Only) -->
+    <svg class="corner-deco" style="top: 66px; right: 20px; width: 92px; height: 92px; opacity: 0.35;" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="#171717"/><circle cx="30" cy="12" r="4" fill="#171717"/><circle cx="48" cy="12" r="4" fill="#171717"/><circle cx="66" cy="12" r="4" fill="#171717"/><circle cx="12" cy="30" r="4" fill="#171717"/><circle cx="30" cy="30" r="4" fill="#171717"/><circle cx="48" cy="30" r="4" fill="#171717"/><circle cx="66" cy="30" r="4" fill="#171717"/><circle cx="12" cy="48" r="4" fill="#171717"/><circle cx="30" cy="48" r="4" fill="#171717"/><circle cx="48" cy="48" r="4" fill="#171717"/><circle cx="66" cy="48" r="4" fill="#171717"/><circle cx="12" cy="66" r="4" fill="#171717"/><circle cx="30" cy="66" r="4" fill="#171717"/><circle cx="48" cy="66" r="4" fill="#171717"/><circle cx="66" cy="66" r="4" fill="#171717"/>
+    </svg>
+    <!-- Subtle Bottom-Right Memphis Zigzag Stamp -->
+    <svg class="corner-deco" style="bottom: 62px; right: 18px; width: 110px; height: 34px; opacity: 0.7;" viewBox="0 0 110 34" aria-hidden="true">
+      <polyline points="4,28 20,8 36,28 52,8 68,28 84,8 100,28" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+      <circle cx="14" cy="10" r="4.5" fill="#FFDE43" stroke="#171717" stroke-width="2"/>
+      <rect x="94" y="18" width="9" height="9" fill="#38D8C4" stroke="#171717" stroke-width="2"/>
+    </svg>
+  
+    <div class="sq-frame">
+      
+    <div class="sq-header">
+      <div class="sq-brand-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" fill-opacity="0.2"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        <span>SYSTEMS &amp; SIGNALS FM // THE PHILOSOPHY</span>
+      </div>
+      <div class="sq-page-pill bg-yellow">04 / 07</div>
+    </div>
+  
+
+      <div class="sq-middle" style="gap: 24px;">
+        <span class="memphis-label bg-teal" style="transform: rotate(1deg); font-size: 16px;">
+          <svg width="16" height="15" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="2" y="2" width="20" height="18"/><polyline points="6,8 10,11 6,14"/><line x1="12" y1="14" x2="18" y2="14"/></svg>
+          <span>WHY THIS SHOW EXISTS</span>
+        </span>
+
+        <h2 class="display-title title-cream" style="font-size: 56px; line-height: 1.0;">
+          NO 3-HOUR FLUFF.<br />
+          NO 30-SEC HACKS.
+        </h2>
+
+        <div class="insight-grid-2" style="gap: 22px;">
+          <div class="os-window">
+            <div class="window-bar bg-teal" style="padding: 11px 18px; font-size: 15px;">
+              <div class="dots">
+                <span class="dot bg-yellow"></span>
+                <span class="dot bg-pink"></span>
+                <span style="margin-left: 6px;">01 // SYSTEMS</span>
+              </div>
+              <span class="window-tag">BUILD</span>
+            </div>
+            <div style="padding: 24px; background: var(--paper);">
+              <div style="font-family: var(--font-display); font-size: 26px; line-height: 1.12; color: var(--ink);">
+                STEADY HABITS WIN
+              </div>
+              <p style="font-size: 22px; font-weight: 600; line-height: 1.4; color: #1E1E1E; margin-top: 12px;">
+                Great software AND careers across countries run on calm repeatable systems&mdash;not midnight panic.
+              </p>
+            </div>
+          </div>
+
+          <div class="os-window">
+            <div class="window-bar bg-pink" style="padding: 11px 18px; font-size: 15px;">
+              <div class="dots">
+                <span class="dot bg-yellow"></span>
+                <span class="dot bg-teal"></span>
+                <span style="margin-left: 6px;">02 // SIGNALS</span>
+              </div>
+              <span class="window-tag" style="background: var(--paper);">FOCUS</span>
+            </div>
+            <div style="padding: 24px; background: var(--paper);">
+              <div style="font-family: var(--font-display); font-size: 26px; line-height: 1.12; color: var(--ink);">
+                CUT OUT THE NOISE
+              </div>
+              <p style="font-size: 22px; font-weight: 600; line-height: 1.4; color: #1E1E1E; margin-top: 12px;">
+                Skip loud rumors and noisy alerts. Zero in on the one honest clue that changes your week.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--ink); border: 4px solid var(--ink); box-shadow: 7px 7px 0px var(--pink); padding: 18px 24px; font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--yellow); text-align: center;">
+          15&ndash;22 MIN EPISODES &bull; MADE FOR ONE COFFEE WALK OR TRAIN RIDE
+        </div>
+      </div>
+
+      
+    <div class="sq-footer">
+      <div class="sq-progress" aria-label="Progress 4 of 7">
+        <span class="sq-seg done" ></span><span class="sq-seg done" ></span><span class="sq-seg done" ></span><span class="sq-seg active" ></span><span class="sq-seg " ></span><span class="sq-seg " ></span><span class="sq-seg " ></span>
+      </div>
+      <div class="sq-swipe-pill bg-yellow">
+        <span>SEE THE 3 TOPICS</span>
+        <svg width="16" height="14" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><line x1="2" y1="8" x2="16" y2="8"/><polyline points="11,3 17,8 11,13"/></svg>
+      </div>
+    </div>
+  
+    </div>
+  </section>
+
+</body>
+</html>

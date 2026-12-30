@@ -10,14 +10,15 @@ export interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description, ogType } = Astro.props;
+const { title, description, ogType, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" class="arcade-mode-active motion-enabled">
-  <Head title={title} description={description} ogType={ogType} />
+  <Head title={title} description={description} ogType={ogType} noindex={noindex} />
   <body class="min-h-screen flex flex-col bg-cream text-ink antialiased selection:bg-yellow selection:text-ink">
     <a
       href="#main-content"
